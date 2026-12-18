@@ -617,7 +617,37 @@ button {
   margin: 0;
 }
 
-/* Quick Channel Strip */
+/* Quick Channel Strip (Top Position under Header) */
+.channel-strip-top {
+  background: var(--slate-50);
+  border-bottom: 1px solid var(--slate-200);
+  padding: 14px 0;
+}
+
+.channel-strip-top .channel-grid {
+  gap: 14px;
+}
+
+.channel-strip-top .channel-card {
+  padding: 13px 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.channel-strip-top .channel-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  font-size: 1.15rem;
+}
+
+.channel-strip-top .channel-card h3 {
+  font-size: 0.96rem;
+}
+
+.channel-strip-top .channel-card p {
+  font-size: 0.8rem;
+}
+
 .channel-strip {
   margin-top: -32px;
   position: relative;
