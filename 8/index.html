@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>코어로봇테크닉 8 in 1 — 초등 저학년 80분 수업 웹 슬라이드</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --font-display: 'Jua', 'Noto Sans KR', sans-serif;
+      --font-body: 'Noto Sans KR', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: #f1f5f9;
+      color: #0f172a;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .font-cute {
+      font-family: var(--font-display);
+      letter-spacing: 0.01em;
+    }
+
+    /* Slide enter animation */
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .slide-animate {
+      animation: slideFadeIn 0.28s ease-out forwards;
+    }
+
+    /* Flip/reveal bounce */
+    @keyframes popReveal {
+      0% { transform: scale(0.92); opacity: 0.5; }
+      60% { transform: scale(1.03); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .pop-reveal {
+      animation: popReveal 0.28s ease-out forwards;
+    }
+
+    /* Subtle floating effect for completed model photo */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .model-float {
+      animation: gentleFloat 4s ease-in-out infinite;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 999px;
+    }
+
+    /* Hide scrollbar for horizontal model tabs on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* ==================== CLASSROOM FULLSCREEN PRESENTATION MODE ==================== */
+    body.is-fullscreen {
+      background-color: #0f172a;
+      overflow: hidden;
+    }
+    body.is-fullscreen > header,
+    body.is-fullscreen > #timelineWrapper,
+    body.is-fullscreen #normalBottomControls {
+      display: none !important;
+    }
+    body.is-fullscreen > main {
+      padding: 0 !important;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    body.is-fullscreen #slideStageWrapper {
+      max-width: none !important;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    body.is-fullscreen #slideCanvas {
+      flex: 1 1 auto;
+      min-height: 0 !important;
+      width: 100% !important;
+      border-radius: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      overflow-y: auto;
+    }
+    body.is-fullscreen #fsBottomBar {
+      display: flex !important;
+    }
+    /* Keep presenter bottom bar crisp and fixed-height regardless of root rem scale */
+    #fsBottomBar {
+      font-size: 13px;
+      height: 46px;
+      flex-shrink: 0;
+    }
+    #fsBottomBar button,
+    #fsBottomBar select,
+    #fsBottomBar span {
+      font-size: 13px;
+      line-height: 1.2;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-100">
+
+  <!-- ==================== TOP CLASSROOM CONTROL BAR ==================== -->
+  <header class="bg-slate-900 text-white shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-col gap-2">
+      <!-- Row 1: Brand + Classroom Action Tools -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="bg-amber-400 text-slate-900 text-xs font-black px-2.5 py-1 rounded-full">80분 커리큘럼</span>
+          <h1 class="font-cute text-lg sm:text-xl tracking-wide text-white flex items-center gap-1.5">
+            <span>🤖 코어로봇테크닉 8 in 1</span>
+            <span class="hidden md:inline text-slate-400 text-sm font-sans font-medium">| 초등 저학년 확장 웹 슬라이드</span>
+          </h1>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button onclick="openGalleryModal()" class="bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow-sm">
+            <i class="fa-solid fa-images"></i>
+            <span>8종 완성 모형</span>
+          </button>
+          <button onclick="openCurriculumModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow-sm">
+            <i class="fa-solid fa-clipboard-list"></i>
+            <span>80분 교안표</span>
+          </button>
+          <button id="scriptToggleBtn" onclick="toggleScriptDrawer()" class="bg-amber-500 hover:bg-amber-400 text-slate-900 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow-sm">
+            <i class="fa-solid fa-chalkboard-user"></i>
+            <span id="scriptToggleText">선생님 대본 열기</span>
+          </button>
+          <button onclick="toggleFullscreen()" class="bg-slate-700 hover:bg-slate-600 text-white text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5" title="전체화면 (F)">
+            <i class="fa-solid fa-expand" id="fullscreenIcon"></i>
+            <span class="hidden sm:inline">전체화면</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: 8 Model Switcher Tabs -->
+      <nav id="modelTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></nav>
+    </div>
+  </header>
+
+  <!-- ==================== 80-MINUTE LIVE PROGRESS STEPPER ==================== -->
+  <div id="timelineWrapper" class="bg-white border-b border-slate-200 shadow-sm z-30">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+      <div id="timelineBar" class="flex items-center gap-1.5 min-w-max"></div>
+      <div class="hidden xl:flex items-center gap-2 text-xs font-bold text-slate-500 shrink-0 pl-3 border-l border-slate-200">
+        <i class="fa-regular fa-clock text-emerald-600"></i>
+        <span id="currentStageTimeBadge">도입·흥미 · 0~5분 (5분)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN INTERACTIVE SLIDE STAGE ==================== -->
+  <main class="flex-1 flex flex-col items-center justify-center px-3 sm:px-6 py-4 sm:py-6">
+    <div id="slideStageWrapper" class="w-full max-w-6xl">
+      <!-- Slide Card -->
+      <section id="slideCanvas" class="w-full min-h-[560px] sm:min-h-[620px] bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden flex flex-col relative transition-all">
+        <!-- Dynamic Slide Content Injected Here -->
+      </section>
+
+      <!-- Bottom Slide Controls (Normal Mode) -->
+      <div id="normalBottomControls" class="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
+        <button id="prevBtn" onclick="prevSlide()" class="bg-white hover:bg-slate-50 active:scale-95 text-slate-800 border border-slate-300 font-bold px-4 sm:px-5 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+          <i class="fa-solid fa-chevron-left"></i>
+          <span>이전 슬라이드</span>
+        </button>
+
+        <!-- Slide Indicator Dots & Page Counter -->
+        <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
+          <div id="slideDots" class="flex items-center gap-1.5"></div>
+          <span id="slideCounter" class="text-sm font-extrabold text-slate-600 bg-slate-200/80 px-3 py-1 rounded-full">1 / 11</span>
+        </div>
+
+        <button id="nextBtn" onclick="nextSlide()" class="bg-slate-900 hover:bg-slate-800 active:scale-95 text-white font-bold px-4 sm:px-5 py-2.5 rounded-xl shadow-md transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+          <span>다음 슬라이드</span>
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- Fullscreen Classroom Presenter Bar (Hidden in Normal Mode) -->
+      <div id="fsBottomBar" class="hidden bg-slate-950/95 text-white border-t border-slate-800 px-4 items-center justify-between gap-3 z-40">
+        <div class="flex items-center gap-2 min-w-0">
+          <select id="fsModelSelect" onchange="selectModel(Number(this.value))" class="bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold px-2.5 py-1 rounded-lg border border-slate-700 outline-none cursor-pointer"></select>
+          <span id="fsStageBadge" class="hidden md:inline text-slate-400 font-bold truncate"></span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="fsPrevBtn" onclick="prevSlide()" class="bg-slate-800 hover:bg-slate-700 disabled:opacity-35 text-white font-bold px-3 py-1 rounded-lg transition">
+            <i class="fa-solid fa-chevron-left mr-1"></i>이전
+          </button>
+          <span id="fsSlideCounter" class="font-extrabold text-amber-300 px-2.5 py-1 bg-slate-900 rounded-lg border border-slate-700">1 / 11</span>
+          <button id="fsNextBtn" onclick="nextSlide()" class="bg-amber-400 hover:bg-amber-300 disabled:opacity-35 text-slate-950 font-black px-3 py-1 rounded-lg transition">
+            다음<i class="fa-solid fa-chevron-right ml-1"></i>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button onclick="openGalleryModal()" class="hidden sm:inline-flex items-center gap-1 bg-sky-600 hover:bg-sky-500 text-white font-bold px-2.5 py-1 rounded-lg transition">
+            <i class="fa-solid fa-images"></i><span>8종 모형</span>
+          </button>
+          <button onclick="toggleScriptDrawer()" class="inline-flex items-center gap-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-2.5 py-1 rounded-lg transition">
+            <i class="fa-solid fa-chalkboard-user"></i><span>대본</span>
+          </button>
+          <button onclick="toggleFullscreen()" class="inline-flex items-center gap-1 bg-rose-600 hover:bg-rose-500 text-white font-bold px-2.5 py-1 rounded-lg transition" title="전체화면 종료 (ESC)">
+            <i class="fa-solid fa-compress"></i><span>종료</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== TEACHER SCRIPT & GUIDE DRAWER ==================== -->
+  <aside id="scriptDrawer" class="fixed bottom-0 left-0 right-0 z-50 transform translate-y-full transition-transform duration-300 ease-in-out">
+    <div class="max-w-6xl mx-auto bg-slate-900 text-slate-100 rounded-t-3xl shadow-2xl border-t-4 border-amber-400 p-4 sm:p-6">
+      <div class="flex items-center justify-between gap-3 mb-3 pb-2 border-b border-slate-700">
+        <div class="flex items-center gap-2.5">
+          <span class="bg-amber-400 text-slate-900 text-xs font-black px-2.5 py-1 rounded-full">강사용 대본 & 지도 팁</span>
+          <h3 id="drawerSlideTitle" class="font-cute text-lg sm:text-xl text-amber-300"></h3>
+        </div>
+        <button onclick="toggleScriptDrawer()" class="text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg px-3 py-1.5 text-xs font-bold transition">
+          <i class="fa-solid fa-chevron-down mr-1"></i>닫기
+        </button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-h-56 overflow-y-auto pr-1">
+        <div class="md:col-span-2 bg-slate-800/80 rounded-xl p-3.5 border border-slate-700">
+          <p class="text-xs font-bold text-amber-400 mb-1.5"><i class="fa-solid fa-comment-dots mr-1"></i>선생님 말하기 대본 (초등 저학년 눈높이)</p>
+          <p id="drawerScriptText" class="text-sm sm:text-base leading-relaxed text-slate-100 whitespace-pre-line"></p>
+        </div>
+        <div class="bg-slate-800/80 rounded-xl p-3.5 border border-slate-700">
+          <p class="text-xs font-bold text-emerald-400 mb-1.5"><i class="fa-solid fa-lightbulb mr-1"></i>수업 운영 & 시간 팁</p>
+          <p id="drawerTipText" class="text-sm leading-relaxed text-slate-300 whitespace-pre-line"></p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== 8-MODEL GALLERY MODAL ==================== -->
+  <div id="galleryModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold text-sky-400 uppercase tracking-wider">Core Robot Technic 8 in 1 Collection</span>
+          <h2 class="font-cute text-2xl mt-0.5">🤖 코어로봇테크닉 8종 완성 모형 도감</h2>
+        </div>
+        <button onclick="closeGalleryModal()" class="bg-slate-800 hover:bg-slate-700 text-white w-9 h-9 rounded-full flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="galleryModalBody" class="p-5 sm:p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-slate-50"></div>
+      <div class="bg-white border-t border-slate-200 px-6 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 font-medium">
+        <span>💡 카드를 클릭하면 해당 로봇 수업으로 바로 이동하며, 돋보기 버튼으로 완성 모형을 크게 볼 수 있어요. (향후 실사 사진 추가 가능)</span>
+        <button onclick="closeGalleryModal()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== COMPLETED MODEL PHOTO ZOOM LIGHTBOX ==================== -->
+  <div id="photoModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-[55] hidden items-center justify-center p-3 sm:p-6" onclick="if(event.target===this) closePhotoModal()">
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="photoModalBadge" class="bg-amber-400 text-slate-900 text-xs font-black px-2.5 py-1 rounded-full shrink-0">3D 완성 모형</span>
+          <h3 id="photoModalTitle" class="font-cute text-xl truncate"></h3>
+        </div>
+        <button onclick="closePhotoModal()" class="bg-slate-800 hover:bg-slate-700 text-white w-8 h-8 rounded-full flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="bg-gradient-to-b from-slate-50 to-white p-6 flex flex-col items-center justify-center relative">
+        <img id="photoModalImg" src="" alt="완성 모형 사진" class="max-h-[55vh] w-auto object-contain rounded-2xl drop-shadow-md" />
+        <div id="photoModalSwitchBar" class="mt-4 flex flex-wrap items-center justify-center gap-2"></div>
+      </div>
+      <div class="bg-slate-50 border-t border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div id="photoModalMeta" class="text-xs sm:text-sm font-bold text-slate-600"></div>
+        <div class="flex items-center gap-2">
+          <a id="photoModalPdfLink" href="#" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-400 text-slate-900 text-xs sm:text-sm font-black px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>단계별 조립도 PDF 열기</span>
+          </a>
+          <button onclick="closePhotoModal()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 80-MINUTE CURRICULUM OVERVIEW MODAL ==================== -->
+  <div id="curriculumModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Elementary Robotics 80-Min Lesson Plan</span>
+          <h2 id="modalPlanTitle" class="font-cute text-2xl mt-0.5"></h2>
+        </div>
+        <button onclick="closeCurriculumModal()" class="bg-slate-800 hover:bg-slate-700 text-white w-9 h-9 rounded-full flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="modalPlanBody" class="p-5 sm:p-6 overflow-y-auto space-y-5"></div>
+      <div class="bg-slate-50 border-t border-slate-200 px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs text-slate-500 font-medium">💡 수업 전 유튜브 영상 링크, 단계별 조립도 PDF, 게임 준비물을 미리 점검해 주세요.</span>
+        <div class="flex items-center gap-2">
+          <button onclick="downloadLessonSummary()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition flex items-center gap-1.5">
+            <i class="fa-solid fa-download"></i>
+            <span>현재 모형 확장 교안(.txt) 저장</span>
+          </button>
+          <button onclick="closeCurriculumModal()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== YOUTUBE INLINE PLAYER MODAL ==================== -->
+  <div id="videoModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6">
+    <div class="bg-slate-900 rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-slate-700">
+      <div class="px-5 py-3.5 flex items-center justify-between border-b border-slate-800">
+        <h3 id="videoModalTitle" class="font-cute text-lg sm:text-xl text-white truncate pr-4"></h3>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="videoModalExternal" href="#" target="_blank" rel="noopener noreferrer" class="bg-red-600 hover:bg-red-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+            <i class="fa-brands fa-youtube"></i>
+            <span>유튜브에서 열기</span>
+          </a>
+          <button onclick="closeVideoModal()" class="bg-slate-800 hover:bg-slate-700 text-white w-8 h-8 rounded-full flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div class="aspect-video w-full bg-black relative">
+        <iframe id="videoIframe" class="w-full h-full" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="px-5 py-3 bg-slate-950 text-xs text-slate-400 flex flex-wrap items-center justify-between gap-2">
+        <span>※ 일부 교육 채널은 외부 재생 제한으로 검게 보일 수 있습니다. 그럴 땐 우측 상단 <strong class="text-red-400">[유튜브에서 열기]</strong> 버튼을 눌러 바로 시청하세요!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LOCAL DEMO VIDEO PLAYER MODAL ==================== -->
+  <div id="demoVideoModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-[56] hidden items-center justify-center p-3 sm:p-6" onclick="if(event.target===this) closeDemoVideoModal()">
+    <div class="bg-slate-900 rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-slate-700">
+      <div class="px-5 py-3.5 flex items-center justify-between border-b border-slate-800 gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="bg-emerald-500 text-slate-950 text-xs font-black px-2.5 py-1 rounded-full shrink-0">실제 작동 영상</span>
+          <h3 id="demoVideoTitle" class="font-cute text-lg sm:text-xl text-white truncate"></h3>
+        </div>
+        <button onclick="closeDemoVideoModal()" class="bg-slate-800 hover:bg-slate-700 text-white w-8 h-8 rounded-full flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="bg-black flex items-center justify-center">
+        <video id="demoVideoPlayer" class="w-full max-h-[65vh]" controls playsinline></video>
+      </div>
+      <div id="demoVideoPlaylist" class="px-5 py-3 bg-slate-950 flex flex-wrap items-center gap-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 z-[60]"></div>
+
+  <!-- External Curriculum Data (Easy to edit & add real photos later!) -->
+  <script src="data/models_data.js"></script>
+
+  <script>
+    /* =========================================================================
+       1. SOUND EFFECTS (WEB AUDIO API)
+    ========================================================================= */
+    const SoundFX = (() => {
+      let ctx = null;
+      function getCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+
+      function playTone(freq, duration, type = 'sine', startTimeOffset = 0, gainVal = 0.16) {
+        try {
+          const audio = getCtx();
+          if (!audio) return;
+          const osc = audio.createOscillator();
+          const gain = audio.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audio.currentTime + startTimeOffset);
+          gain.gain.setValueAtTime(gainVal, audio.currentTime + startTimeOffset);
+          gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + startTimeOffset + duration);
+          osc.connect(gain);
+          gain.connect(audio.destination);
+          osc.start(audio.currentTime + startTimeOffset);
+          osc.stop(audio.currentTime + startTimeOffset + duration);
+        } catch (e) { /* Ignore audio errors */ }
+      }
+
+      return {
+        dingDong() {
+          playTone(523.25, 0.18, 'triangle', 0, 0.18);
+          playTone(659.25, 0.28, 'triangle', 0.14, 0.18);
+        },
+        pop() {
+          playTone(440, 0.08, 'sine', 0, 0.1);
+          playTone(587.33, 0.1, 'sine', 0.05, 0.1);
+        },
+        timerDone() {
+          playTone(523.25, 0.2, 'triangle', 0, 0.22);
+          playTone(659.25, 0.2, 'triangle', 0.22, 0.22);
+          playTone(783.99, 0.2, 'triangle', 0.44, 0.22);
+          playTone(1046.5, 0.5, 'triangle', 0.66, 0.24);
+        },
+        point() {
+          playTone(660, 0.1, 'sine', 0, 0.12);
+          playTone(880, 0.15, 'sine', 0.08, 0.14);
+        }
+      };
+    })();
+
+    /* =========================================================================
+       2. TROUBLESHOOTING GUIDE (COMMON FOR ALL 8 MODELS)
+    ========================================================================= */
+    const troubleshootItems = [
+      { id: 0, icon: 'fa-power-off', title: '배터리 스위치 ON 확인', desc: 'AAA2N 배터리 홀더 옆면 스위치가 ON 방향으로 켜져 있나요?' },
+      { id: 1, icon: 'fa-battery-full', title: '건전지 (+), (-) 극 확인', desc: '스프링이 있는 쪽에 건전지 평평한 (-) 쪽이 들어가야 해요!' },
+      { id: 2, icon: 'fa-plug', title: 'DC32모터 전선 연결', desc: '빨간·검정 커넥터가 끝까지 쏙! 들어가 있는지 확인해요.' },
+      { id: 3, icon: 'fa-gears', title: '핀 종류 & 바퀴 간섭', desc: '움직이는 관절에 회색 링크핀을 썼는지, 브릭이 바퀴에 안 걸리는지 체크!' }
+    ];
+
+    /* =========================================================================
+       3. APPLICATION STATE
+    ========================================================================= */
+    let currentModelIdx = 0;
+    let currentSlideIdx = 0;
+    let isScriptOpen = false;
+    let photoMode = 'real'; // 'real' (실사 사진) or '3d' (3D 완성 모형)
+
+    let revealedSecrets = new Set();
+    let checkedTips = new Set();
+    let checkedTroubleshoot = new Set();
+    let revealedQuizzes = new Set();
+
+    // 25~30 Min Assembly Timer State
+    let assemblySeconds = 25 * 60;
+    let assemblyTotal = 25 * 60;
+    let assemblyInterval = null;
+
+    // Game Timer & Team Scoreboard State
+    let gameSeconds = 3 * 60;
+    let gameTotal = 3 * 60;
+    let gameInterval = null;
+    let scores = { A: 0, B: 0 };
+
+    /* =========================================================================
+       4. PHOTO HELPER (3D COMPLETED MODEL + FUTURE REAL PHOTO SUPPORT)
+    ========================================================================= */
+    function getActivePhotoSrc(m) {
+      if (photoMode === 'real' && m.realPhoto) return m.realPhoto;
+      return m.completedPhoto;
+    }
+
+    function getActivePhotoLabel(m) {
+      if (photoMode === 'real' && m.realPhoto) return '📷 완성 실사 사진';
+      return '🧩 3D 완성 모형';
+    }
+
+    function renderModelPhotoBox(m, options = {}) {
+      const sizeClass = options.sizeClass || 'w-52 h-44 sm:w-64 sm:h-56';
+      const floatClass = options.float ? 'model-float' : '';
+      const src = getActivePhotoSrc(m);
+      const modelIdx = models.indexOf(m);
+      const hasReal = Boolean(m.realPhoto);
+      const isReal = photoMode === 'real' && hasReal;
+      const hasDemo = m.demoVideos && m.demoVideos.length > 0;
+      return `
+        <div class="relative group cursor-pointer bg-white rounded-3xl p-3 sm:p-4 shadow-xl border-2 border-white/80 flex flex-col items-center justify-center transition hover:scale-[1.01]" onclick="openPhotoModal(${modelIdx})" title="클릭해서 완성 모형 크게 보기">
+          <div class="${sizeClass} flex items-center justify-center overflow-hidden">
+            <img src="${src}" alt="${m.name} 완성 모형" class="max-w-full max-h-full object-contain ${floatClass} drop-shadow-sm" onerror="this.src='${m.completedPhoto}'" />
+          </div>
+          <div class="mt-2.5 w-full flex flex-wrap items-center justify-between gap-1.5 px-0.5">
+            ${hasReal ? `
+              <div class="inline-flex bg-slate-100 p-0.5 rounded-full border border-slate-200" onclick="event.stopPropagation()">
+                <button onclick="setPhotoMode('real')" class="px-2.5 py-0.5 rounded-full text-[11px] font-black transition ${isReal ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800'}">📷 실사</button>
+                <button onclick="setPhotoMode('3d')" class="px-2.5 py-0.5 rounded-full text-[11px] font-black transition ${!isReal ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800'}">🧩 3D</button>
+              </div>
+            ` : `<span class="text-[11px] font-black text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">🧩 3D 모형</span>`}
+            <div class="flex items-center gap-1.5">
+              ${hasDemo ? `
+                <button onclick="event.stopPropagation(); openDemoVideoModal(${modelIdx}, 0);" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[11px] font-black px-2.5 py-0.5 rounded-full transition flex items-center gap-1">
+                  <i class="fa-solid fa-video"></i><span>작동영상</span>
+                </button>
+              ` : ''}
+              <span class="text-[11px] font-bold text-sky-600 group-hover:text-sky-700 flex items-center gap-1">
+                <i class="fa-solid fa-magnifying-glass-plus"></i>확대
+              </span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       5. RENDER FUNCTIONS
+    ========================================================================= */
+    function init() {
+      renderModelTabs();
+      renderTimelineBar();
+      renderSlide();
+      bindEvents();
+    }
+
+    function renderModelTabs() {
+      const nav = document.getElementById('modelTabs');
+      nav.innerHTML = models.map((m, idx) => {
+        const active = idx === currentModelIdx;
+        return `
+          <button onclick="selectModel(${idx})" class="shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 ${
+            active
+              ? 'bg-white text-slate-900 shadow-sm ring-2 ring-amber-400'
+              : 'bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white'
+          }">
+            <span>${m.emoji}</span>
+            <span>${m.id}. ${m.shortName}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderTimelineBar() {
+      const bar = document.getElementById('timelineBar');
+      bar.innerHTML = slideStages.map((st, idx) => {
+        const isCurrent = idx === currentSlideIdx;
+        const isDone = idx < currentSlideIdx;
+        let pillClass = 'bg-slate-100 text-slate-500 hover:bg-slate-200';
+        if (isCurrent) {
+          pillClass = st.idx === 6
+            ? 'bg-amber-500 text-slate-950 shadow-sm ring-2 ring-amber-200'
+            : st.idx === 8
+            ? 'bg-purple-600 text-white shadow-sm ring-2 ring-purple-200'
+            : st.idx === 3
+            ? 'bg-red-600 text-white shadow-sm ring-2 ring-red-200'
+            : st.idx === 5
+            ? 'bg-teal-600 text-white shadow-sm ring-2 ring-teal-200'
+            : st.idx === 9
+            ? 'bg-pink-600 text-white shadow-sm ring-2 ring-pink-200'
+            : 'bg-slate-900 text-white shadow-sm';
+        } else if (isDone) {
+          pillClass = 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100';
+        }
+        return `
+          <button onclick="goToSlide(${idx})" class="px-2.5 py-1 rounded-full text-xs font-bold transition flex items-center gap-1 ${pillClass}">
+            ${isDone ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}
+            <span>${st.short}</span>
+          </button>
+        `;
+      }).join('');
+
+      const badge = document.getElementById('currentStageTimeBadge');
+      if (badge) {
+        badge.textContent = `${slideStages[currentSlideIdx].phase} · ${slideStages[currentSlideIdx].time}`;
+      }
+    }
+
+    function renderSlideDots() {
+      const dots = document.getElementById('slideDots');
+      dots.innerHTML = slideStages.map((st, idx) => `
+        <button onclick="goToSlide(${idx})" aria-label="${st.short}" class="h-2.5 rounded-full transition-all ${
+          idx === currentSlideIdx ? 'w-7 bg-slate-900' : 'w-2.5 bg-slate-300 hover:bg-slate-400'
+        }"></button>
+      `).join('');
+
+      document.getElementById('slideCounter').textContent = `${currentSlideIdx + 1} / ${slideStages.length}`;
+      document.getElementById('prevBtn').disabled = currentSlideIdx === 0;
+      document.getElementById('nextBtn').disabled = currentSlideIdx === slideStages.length - 1;
+
+      // Sync Fullscreen Classroom Presenter Bar
+      const fsCounter = document.getElementById('fsSlideCounter');
+      if (fsCounter) fsCounter.textContent = `${currentSlideIdx + 1} / ${slideStages.length}`;
+      const fsPrev = document.getElementById('fsPrevBtn');
+      const fsNext = document.getElementById('fsNextBtn');
+      if (fsPrev) fsPrev.disabled = currentSlideIdx === 0;
+      if (fsNext) fsNext.disabled = currentSlideIdx === slideStages.length - 1;
+      const fsStage = document.getElementById('fsStageBadge');
+      if (fsStage) fsStage.textContent = `${slideStages[currentSlideIdx].short} · ${slideStages[currentSlideIdx].time}`;
+      const fsSelect = document.getElementById('fsModelSelect');
+      if (fsSelect) {
+        if (fsSelect.options.length !== models.length) {
+          fsSelect.innerHTML = models.map((m, idx) => `<option value="${idx}">${m.emoji} ${m.id}. ${m.name}</option>`).join('');
+        }
+        fsSelect.value = String(currentModelIdx);
+      }
+    }
+
+    function renderSlide() {
+      const m = models[currentModelIdx];
+      const canvas = document.getElementById('slideCanvas');
+      let html = '';
+
+      /* ---------- SLIDE 0: 표지 & 오늘의 로봇 만남 (0~5분) ---------- */
+      if (currentSlideIdx === 0) {
+        html = `
+          <div class="flex-1 flex flex-col bg-gradient-to-br ${m.themeGradient} text-white p-6 sm:p-9 justify-between slide-animate">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="bg-white/20 backdrop-blur-sm border border-white/30 text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full">
+                  코어로봇테크닉 8 in 1 · ${m.id}호 특강 (총 80분)
+                </span>
+                <span class="bg-slate-950/35 border border-white/20 text-amber-200 text-xs font-bold px-3 py-1.5 rounded-full">
+                  난이도 ${m.difficultyLabel} · ${m.assemblyStepsCount}단계
+                </span>
+              </div>
+              <span class="bg-amber-400 text-slate-900 text-xs sm:text-sm font-black px-3.5 py-1.5 rounded-full">
+                ⏱️ 도입 0~5분
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center my-4">
+              <div class="md:col-span-7 space-y-3.5">
+                <div class="flex flex-wrap gap-1.5">
+                  ${m.steamTags.map(tag => `<span class="bg-white/15 border border-white/25 text-xs font-bold px-2.5 py-1 rounded-lg">${tag}</span>`).join('')}
+                </div>
+                <p class="text-amber-200 font-bold text-base sm:text-lg">${m.themeBadge}</p>
+                <h2 class="font-cute text-4xl sm:text-5xl lg:text-6xl leading-tight drop-shadow-sm">${m.emoji} ${m.name}</h2>
+
+                <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl p-4">
+                  <p class="text-xs font-bold text-amber-300 mb-1"><i class="fa-solid fa-circle-question mr-1"></i>오늘의 호기심 질문!</p>
+                  <p class="text-lg sm:text-xl font-bold leading-snug text-white">"${m.openingQuestion}"</p>
+                </div>
+
+                <div class="bg-slate-950/25 border border-white/15 rounded-2xl px-4 py-2.5 text-xs sm:text-sm text-amber-100 flex items-center gap-2">
+                  <span class="bg-amber-400 text-slate-900 font-black px-2 py-0.5 rounded-md shrink-0">몸풀기 미션</span>
+                  <span class="font-medium">${m.warmupMission}</span>
+                </div>
+              </div>
+
+              <div class="md:col-span-5 flex flex-col items-center justify-center">
+                ${renderModelPhotoBox(m, { sizeClass: 'w-56 h-48 sm:w-72 sm:h-60', float: true })}
+              </div>
+            </div>
+
+            <!-- 80-Minute Visual Roadmap -->
+            <div class="bg-slate-950/30 backdrop-blur-sm rounded-2xl p-3 sm:p-4 border border-white/15">
+              <p class="text-xs font-bold text-amber-300 mb-2"><i class="fa-solid fa-map mr-1"></i>오늘의 80분 신나는 로봇 수업 시간표 (총 11단계)</p>
+              <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 text-center">
+                <div class="bg-white/15 rounded-xl p-2"><p class="text-[11px] text-amber-200 font-bold">0~15분</p><p class="font-cute text-sm">📖 스토리·비밀</p></div>
+                <div class="bg-white/15 rounded-xl p-2"><p class="text-[11px] text-amber-200 font-bold">15~25분</p><p class="font-cute text-sm">🎬 영상·원리</p></div>
+                <div class="bg-white/15 rounded-xl p-2"><p class="text-[11px] text-amber-200 font-bold">25~30분</p><p class="font-cute text-sm">🧩 모형·부품</p></div>
+                <div class="bg-amber-400 text-slate-900 rounded-xl p-2 shadow"><p class="text-[11px] font-black">30~55분</p><p class="font-cute text-sm">🔧 로봇 조립!</p></div>
+                <div class="bg-white/15 rounded-xl p-2"><p class="text-[11px] text-amber-200 font-bold">55~73분</p><p class="font-cute text-sm">🏆 퀴즈·게임</p></div>
+                <div class="bg-white/15 rounded-xl p-2"><p class="text-[11px] text-amber-200 font-bold">73~80분</p><p class="font-cute text-sm">🎨 개조·도장</p></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ---------- SLIDE 1: 재미있는 메인 스토리 (5~11분) ---------- */
+      else if (currentSlideIdx === 1) {
+        html = `
+          <div class="flex-1 flex flex-col p-6 sm:p-9 justify-between bg-slate-50/60 slide-animate">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs sm:text-sm font-extrabold ${m.themeAccent} bg-white border border-slate-200 px-3 py-1 rounded-full">${m.id}. ${m.name} · 메인 스토리</span>
+                <h2 class="font-cute text-3xl sm:text-4xl text-slate-900 mt-2">${m.storyTitle}</h2>
+                <p class="text-sm sm:text-base text-slate-500 font-medium mt-0.5">${m.storySubtitle}</p>
+              </div>
+              <span class="bg-sky-100 text-sky-800 text-xs font-black px-3 py-1.5 rounded-full">⏱️ 5~11분 (6분)</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-4 flex-1">
+              <div class="lg:col-span-4 flex flex-col items-center justify-center gap-3">
+                ${renderModelPhotoBox(m, { sizeClass: 'w-52 h-44 sm:w-60 sm:h-52' })}
+                <div class="w-full bg-amber-50 border-2 border-amber-200 rounded-2xl p-3.5 text-left">
+                  <p class="text-xs font-black text-amber-700 mb-1"><i class="fa-solid fa-comments mr-1"></i>선생님과 톡톡! 생각 질문</p>
+                  <p class="text-xs sm:text-sm font-bold text-slate-800 leading-relaxed">${m.storyTalkQuestion}</p>
+                </div>
+              </div>
+
+              <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                ${m.storyPoints.map((pt, i) => `
+                  <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col gap-2.5 hover:border-amber-400 transition">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${m.themeGradient} text-white flex items-center justify-center text-lg shrink-0 shadow">
+                        <i class="fa-solid ${pt.icon}"></i>
+                      </div>
+                      <h3 class="font-cute text-lg sm:text-xl text-slate-900 leading-snug">${i + 1}. ${pt.title}</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed font-medium">${pt.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ---------- SLIDE 2: 깜짝 비밀 4가지 (11~15분) ---------- */
+      else if (currentSlideIdx === 2) {
+        html = `
+          <div class="flex-1 flex flex-col p-6 sm:p-9 justify-between bg-white slide-animate">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs sm:text-sm font-extrabold ${m.themeAccent} ${m.themeSoft} border px-3 py-1 rounded-full">참여형 탐구 · 카드를 눌러 비밀을 열어 보세요!</span>
+                <h2 class="font-cute text-3xl sm:text-4xl text-slate-900 mt-2">✨ ${m.secretsTitle}</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="revealAllSecrets()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">4개 모두 열기</button>
+                <span class="bg-sky-100 text-sky-800 text-xs font-black px-3 py-1.5 rounded-full">⏱️ 11~15분 (4분)</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5 flex-1 items-stretch">
+              ${m.secrets.map((sec, idx) => {
+                const opened = revealedSecrets.has(idx);
+                if (!opened) {
+                  return `
+                    <button onclick="revealSecret(${idx})" class="group rounded-3xl bg-gradient-to-br ${m.themeGradient} text-white p-5 flex items-center justify-center gap-4 text-left shadow-md hover:scale-[1.01] active:scale-95 transition cursor-pointer min-h-[165px]">
+                      <div class="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center text-3xl shrink-0 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-gift"></i>
+                      </div>
+                      <div>
+                        <span class="bg-amber-400 text-slate-900 text-xs font-black px-3 py-0.5 rounded-full">${sec.tag}</span>
+                        <p class="font-cute text-2xl mt-1.5">클릭해서 비밀 열기!</p>
+                        <p class="text-xs text-white/80 mt-0.5">과연 어떤 놀라운 비밀이 숨어 있을까?</p>
+                      </div>
+                    </button>
+                  `;
+                }
+                return `
+                  <div class="pop-reveal rounded-3xl ${m.themeSoft} border-2 p-5 flex flex-col justify-between shadow-sm min-h-[165px]">
+                    <div>
+                      <div class="flex items-center justify-between mb-2">
+                        <span class="bg-slate-900 text-white text-xs font-black px-3 py-0.5 rounded-full">${sec.tag} 공개!</span>
+                        <span class="text-xl">${m.emoji}</span>
+                      </div>
+                      <h3 class="font-cute text-2xl text-slate-900 leading-snug mb-2">${sec.title}</h3>
+                      <p class="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">${sec.desc}</p>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="bg-slate-100 rounded-2xl px-4 py-2.5 text-center text-xs sm:text-sm font-bold text-slate-600">
+              💡 수업 팁: 카드를 열기 전에 아이들에게 먼저 상상해서 대답해 보게 한 뒤 하나씩 클릭하면 집중도가 2배 높아져요!
+            </div>
+          </div>
+        `;
+      }
+
+      /* ---------- SLIDE 3: 유튜브 영상 시청 & 탐구 노트 (15~20분) ---------- */
+      else if (currentSlideIdx === 3) {
+        html = `
+          <div class="flex-1 flex flex-col p-6 sm:p-9 justify-between bg-slate-50 slide-animate">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs sm:text-sm font-extrabold text-red-600 bg-red-50 border border-red-200 px-3 py-1 rounded-full"><i class="fa-brands fa-youtube mr-1"></i>유튜브 생생 영상 탐구</span>
+                <h2 class="font-cute text-3xl sm:text-4xl text-slate-900 mt-2">🎬 영상으로 만나는 ${m.shortName} 이야기!</h2>
+              </div>
+              <span class="bg-red-100 text-red-700 text-xs font-black px-3 py-1.5 rounded-full">⏱️ 15~20분 (5분)</span>
+            </div>
+
+            <!-- Watch Points Banner -->
+            <div class="mt-3 bg-white border border-red-200 rounded-2xl px-4 py-2.5 flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+              <span class="bg-red-600 text-white font-black px-2.5 py-1 rounded-lg shrink-0"><i class="fa-solid fa-eye mr-1"></i>시청 전 체크</span>
+              <div class="flex flex-wrap gap-x-4 gap-y-1 font-bold text-slate-700">
+                ${m.videoWatchPoints.map((wp, i) => `<span>${i + 1}) ${wp}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+              ${m.videos.map((v) => `
+                <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-md flex flex-col">
+                  <div class="relative aspect-video bg-slate-900 overflow-hidden group cursor-pointer" onclick="openVideoModal('${v.id}', '${v.title.replace(/'/g, "\\'")}')">
+                    <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg"
+                         onerror="this.src='https://placehold.co/640x360/1e293b/ffffff?text=YouTube+Video'"
+                         alt="${v.title}"
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                    <div class="absolute inset-0 bg-slate-950/35 group-hover:bg-slate-950/20 transition flex items-center justify-center">
+                      <div class="w-14 h-14 rounded-full bg-red-600 text-white flex items-center justify-center text-xl shadow-xl group-hover:scale-110 transition">
+                        <i class="fa-solid fa-play ml-1"></i>
+                      </div>
+                    </div>
+                    <span class="absolute top-3 left-3 bg-slate-900/85 text-amber-300 text-xs font-bold px-2.5 py-1 rounded-full">${v.badge}</span>
+                    <span class="absolute bottom-3 right-3 bg-black/80 text-white text-xs font-bold px-2 py-0.5 rounded">${v.duration}</span>
+                  </div>
+                  <div class="p-3.5 flex-1 flex flex-col justify-between gap-2.5">
+                    <div>
+                      <p class="text-xs font-bold text-slate-500">${v.channel}</p>
+                      <h3 class="font-bold text-sm sm:text-base text-slate-900 mt-0.5 leading-snug">${v.title}</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                      <button onclick="openVideoModal('${v.id}', '${v.title.replace(/'/g, "\\'")}')" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-tv"></i><span>화면에서 재생</span>
+                      </button>
+                      <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer" class="flex-1 bg-red-600 hover:bg-red-500 text-white text-xs font-bold py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5">
+                        <i class="fa-brands fa-youtube"></i><span>유튜브 새 창 열기</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Post-video Discussion Box (3 Questions) -->
+            <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3.5">
+              <p class="font-cute text-lg text-amber-900 mb-1.5"><i class="fa-solid fa-comments text-amber-600 mr-1.5"></i>영상 보고 함께 이야기해요!</p>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                ${m.videoQuestions.map((vq, i) => `
+                  <div class="bg-white rounded-xl px-3 py-2 border border-amber-200/80 text-xs sm:text-sm font-bold text-slate-800 leading-snug">
+                    <span class="text-amber-600 mr-1">Q${i + 1}.</span>${vq}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ---------- SLIDE 4: 과학 원리, 생활 속 예시 & 1분 실험 (20~25분) ---------- */
+      else if (currentSlideIdx === 4) {
+        html = `
+          <div class="flex-1 flex flex-col p-6 sm:p-9 justify-between bg-white slide-animate gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs sm:text-sm font-extrabold text-indigo-600 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full">⚙️ 로봇 공학 원리 & 생활 속 과학</span>
+                <h2 class="font-cute text-3xl sm:text-4xl text-slate-900 mt-2">${m.principleTitle}</h2>
+              </div>
+              <span class="bg-indigo-100 text-indigo-800 text-xs font-black px-3 py-1.5 rounded-full">⏱️ 20~25분 (5분)</span>
+            </div>
+
+            <!-- 3-Step Flow -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+              ${m.principleSteps.map((ps, idx) => `
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 flex items-start gap-3">
+                  <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${m.themeGradient} text-white font-cute text-xl flex items-center justify-center shadow shrink-0">
+                    ${idx + 1}
+                  </div>
+                  <div>
+                    <span class="text-[11px] font-extrabold text-slate-400 uppercase">${ps.step}</span>
+                    <h3 class="font-cute text-xl text-slate-900 leading-tight">${ps.title}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 font-medium mt-1 leading-relaxed">${ps.desc}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Real-world Engineering + Science Vocabulary -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <div class="lg:col-span-7 bg-sky-50/70 border border-sky-200 rounded-2xl p-4">
+                <p class="font-cute text-lg text-sky-900 mb-2"><i class="fa-solid fa-earth-asia text-sky-600 mr-1.5"></i>우리 주변 어디에 쓰일까? (생활 속 과학)</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  ${m.realWorldExamples.map(ex => `
+                    <div class="bg-white rounded-xl p-3 border border-sky-100 shadow-sm">
+                      <div class="text-sky-600 text-lg mb-1"><i class="fa-solid ${ex.icon}"></i></div>
+                      <p class="font-bold text-xs sm:text-sm text-slate-900">${ex.title}</p>
+                      <p class="text-[11px] sm:text-xs text-slate-600 mt-0.5 leading-snug">${ex.desc}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 bg-amber-50/70 border border-amber-200 rounded-2xl p-4">
+                <p class="font-cute text-lg text-amber-900 mb-2"><i class="fa-solid fa-book-open text-amber-600 mr-1.5"></i>오늘의 꼬마 과학 사전</p>
+                <div class="space-y-2">
+                  ${m.vocabList.map(v => `
+                    <div class="bg-white rounded-xl px-3 py-2 border border-amber-100 text-xs sm:text-sm">
+                      <span class="font-black text-amber-700">${v.word}</span>
+                      <span class="text-slate-600 font-medium"> : ${v.meaning}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- 1-Minute Hands-on Classroom Mini Experiment -->
+            <div class="bg-gradient-to-r from-indigo-600 to-blue-600 text-white rounded-2xl p-4 sm:p-5 shadow-md flex flex-col sm:flex-row items-center gap-3.5">
+              <div class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-2xl shrink-0">
+                <i class="fa-solid fa-flask-vial text-amber-300"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="bg-amber-400 text-slate-900 text-xs font-black px-2.5 py-0.5 rounded-full">다 같이 해봐요!</span>
+                  <h3 class="font-cute text-xl sm:text-2xl">${m.experimentTitle}</h3>
+                </div>
+                <p class="text-xs sm:text-sm text-indigo-100 mt-1 leading-relaxed">${m.experimentDesc}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ---------- SLIDE 5: NEW! 완성 모형 관찰 & 핵심 부품·실수 방지 (25~30분) ---------- */
+      else if (currentSlideIdx === 5) {
+        html = `
+          <div class="flex-1 flex flex-col p-6 sm:p-9 justify-between bg-teal-50/40 slide-animate gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs sm:text-sm font-extrabold text-teal-800 bg-teal-100 border border-teal-200 px-3 py-1 rounded-full">🧩 조립 전 설계도 탐구</span>
+                <h2 class="font-cute text-3xl sm:text-4xl text-slate-900 mt-2">완성 모형 관찰 & 핵심 부품 체크!</h2>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                ${m.demoVideos && m.demoVideos.length > 0 ? `
+                  <button onclick="openDemoVideoModal(${currentModelIdx}, 0)" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-circle-play"></i><span>실제 작동 영상 (${m.demoVideos.length})</span>
+                  </button>
+                ` : ''}
+                <a href="${m.pdfPath}" target="_blank" rel="noopener noreferrer" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-file-pdf text-amber-400"></i><span>단계별 조립도 PDF</span>
+                </a>
+                <span class="bg-teal-600 text-white text-xs font-black px-3 py-1.5 rounded-full">⏱️ 25~30분 (5분)</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch flex-1">
+              <!-- Left: Large Completed Model Photo Card -->
+              <div class="lg:col-span-5 flex flex-col justify-between gap-3">
+                ${renderModelPhotoBox(m, { sizeClass: 'w-60 h-52 sm:w-72 sm:h-64' })}
+                <div class="bg-white rounded-2xl p-3.5 border border-teal-200 shadow-sm flex items-center justify-between text-xs sm:text-sm font-bold">
+                  <span class="text-slate-600"><i class="fa-solid fa-layer-group text-teal-600 mr-1.5"></i>총 조립 단계: <strong class="text-slate-900">${m.assemblyStepsCount}단계</strong></span>
+                  <span class="bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">${m.difficultyLabel}</span>
+                </div>
+              </div>
+
+              <!-- Right: Key Parts + Common Mistakes Top 3 -->
+              <div class="lg:col-span-7 flex flex-col justify-between gap-3.5">
+                <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+                  <h3 class="font-cute text-xl text-slate-900 mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-cubes text-teal-600"></i>
+                    <span>오늘의 핵심 부품 4가지</span>
+                  </h3>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    ${m.keyParts.map(kp => `
+                      <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200/80">
+                        <p class="font-black text-xs sm:text-sm text-teal-800">${kp.name}</p>
+                        <p class="text-xs text-slate-600 font-medium mt-1 leading-snug">${kp.role}</p>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="bg-rose-50 rounded-3xl p-4 sm:p-5 border-2 border-rose-200 shadow-sm">
+                  <h3 class="font-cute text-xl text-rose-900 mb-2.5 flex items-center gap-2">
+                    <i class="fa-solid fa-triangle-exclamation text-rose-500"></i>
+                    <span>여기 꼭 조심해요! 실수 방지 TOP 3</span>
+                  </h3>
+                  <ul class="space-y-2">
+                    ${m.commonMistakes.map((cm, idx) => `
+                      <li class="bg-white rounded-xl px-3.5 py-2 border border-rose-200/70 text-xs sm:text-sm font-bold text-slate-800 flex items-start gap-2">
+                        <span class="bg-rose-500 text-white text-[11px] font-black w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                        <span>${cm}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ---------- SLIDE 6: 집중 조립 타임 + 타이머 + 1분 고장 해결사 (30~55분) ---------- */
+      else if (currentSlideIdx === 6) {
+        const mins = String(Math.floor(assemblySeconds / 60)).padStart(2, '0');
+        const secs = String(assemblySeconds % 60).padStart(2, '0');
+        const pct = Math.max(0, Math.min(100, (assemblySeconds / assemblyTotal) * 100));
+        const isRunning = assemblyInterval !== null;
+
+        html = `
+          <div class="flex-1 flex flex-col p-6 sm:p-9 justify-between bg-amber-50/40 slide-animate gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs sm:text-sm font-extrabold text-amber-800 bg-amber-100 border border-amber-300 px-3 py-1 rounded-full">🔧 집중 메이커 타임</span>
+                <h2 class="font-cute text-3xl sm:text-4xl text-slate-900 mt-1.5">${m.emoji} ${m.name} 집중 조립하기!</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="openPhotoModal(${currentModelIdx})" class="bg-white hover:bg-amber-100 text-slate-800 border border-amber-300 text-xs font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-magnifying-glass-plus text-amber-600"></i><span>완성 모형 크게 보기</span>
+                </button>
+                <span class="bg-amber-400 text-slate-900 text-xs font-black px-3.5 py-1.5 rounded-full shadow-sm">⏱️ 30~55분 (25분)</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 items-stretch">
+              <!-- Left: Live Countdown Timer + Mini Model Reference -->
+              <div class="lg:col-span-5 flex flex-col gap-3.5">
+                <div class="bg-slate-900 text-white rounded-3xl p-5 shadow-xl flex flex-col items-center justify-between text-center flex-1">
+                  <div class="w-full flex items-center justify-between text-xs font-bold text-slate-400">
+                    <span><i class="fa-solid fa-stopwatch text-amber-400 mr-1"></i>조립 타이머</span>
+                    <span id="assemblyStatusTag" class="${isRunning ? 'text-emerald-400' : 'text-amber-400'}">${isRunning ? '● 진행 중' : '● 대기 중'}</span>
+                  </div>
+
+                  <div class="my-3 w-full">
+                    <div id="assemblyTimerDisplay" class="font-cute text-6xl tracking-wider ${assemblySeconds <= 300 ? 'text-rose-400' : 'text-amber-300'}">${mins}:${secs}</div>
+                    <div class="w-full bg-slate-800 h-3 rounded-full overflow-hidden mt-3">
+                      <div id="assemblyProgressBar" class="bg-gradient-to-r from-amber-400 to-emerald-400 h-full transition-all duration-500" style="width:${pct}%"></div>
+                    </div>
+                  </div>
+
+                  <div class="w-full space-y-2">
+                    <div class="flex items-center justify-center gap-2">
+                      <button onclick="toggleAssemblyTimer()" id="assemblyStartBtn" class="flex-1 ${isRunning ? 'bg-rose-500 hover:bg-rose-400' : 'bg-emerald-500 hover:bg-emerald-400'} text-slate-950 font-black py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid ${isRunning ? 'fa-pause' : 'fa-play'}"></i>
+                        <span>${isRunning ? '일시정지' : '타이머 시작'}</span>
+                      </button>
+                      <button onclick="resetAssemblyTimer(25)" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2.5 px-3.5 rounded-xl transition" title="25분으로 초기화">
+                        <i class="fa-solid fa-rotate-left"></i>
+                      </button>
+                    </div>
+                    <div class="flex items-center justify-center gap-1.5 text-xs">
+                      <button onclick="resetAssemblyTimer(30)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-bold">30분</button>
+                      <button onclick="resetAssemblyTimer(25)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-bold">25분</button>
+                      <button onclick="resetAssemblyTimer(15)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-bold">15분</button>
+                      <button onclick="resetAssemblyTimer(5)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-bold">5분 마무리</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Mini Reference Photo Card -->
+                <div onclick="openPhotoModal(${currentModelIdx})" class="cursor-pointer bg-white rounded-2xl p-3 border-2 border-amber-200 hover:border-amber-400 transition flex items-center gap-3 shadow-sm">
+                  <img src="${getActivePhotoSrc(m)}" alt="${m.name}" class="w-20 h-16 object-contain rounded-lg bg-slate-50 p-1 shrink-0" />
+                  <div class="text-left">
+                    <p class="text-xs font-black text-amber-700">완성 목표 모습 (${m.assemblyStepsCount}단계)</p>
+                    <p class="font-cute text-lg text-slate-900 leading-tight">${m.name}</p>
+                    <p class="text-[11px] font-bold text-sky-600 mt-0.5"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>클릭해서 크게 보기</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Interactive Assembly Checklist + 1-Min Troubleshooter -->
+              <div class="lg:col-span-7 flex flex-col gap-3.5">
+                <div class="bg-white rounded-3xl p-5 border-2 border-amber-200 shadow-sm flex-1">
+                  <h3 class="font-cute text-xl text-slate-900 mb-2.5 flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-amber-500"></i>
+                    <span>조립 전 & 조립 중 체크 약속!</span>
+                  </h3>
+                  <div class="space-y-2">
+                    ${m.assemblyTips.map((tip, idx) => {
+                      const checked = checkedTips.has(idx);
+                      return `
+                        <button onclick="toggleTipCheck(${idx})" class="w-full text-left px-3.5 py-2.5 rounded-xl border-2 transition flex items-center gap-3 ${
+                          checked ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-slate-50 border-slate-200 hover:border-amber-400 text-slate-800'
+                        }">
+                          <div class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 text-xs font-black ${
+                            checked ? 'bg-emerald-500 text-white' : 'bg-white border-2 border-slate-300 text-slate-400'
+                          }">
+                            ${checked ? '<i class="fa-solid fa-check"></i>' : idx + 1}
+                          </div>
+                          <span class="text-xs sm:text-sm font-bold ${checked ? 'line-through opacity-75' : ''}">${tip}</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+
+                <!-- 1-Minute Troubleshooter -->
+                <div class="bg-slate-900 text-white rounded-3xl p-4 shadow-md">
+                  <p class="font-cute text-lg text-amber-300 mb-2"><i class="fa-solid fa-screwdriver-wrench mr-1.5"></i>로봇이 안 움직여요! 1분 고장 해결사</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${troubleshootItems.map(item => {
+                      const done = checkedTroubleshoot.has(item.id);
+                      return `
+                        <button onclick="toggleTroubleshoot(${item.id})" class="text-left p-2.5 rounded-xl border transition flex items-start gap-2.5 ${
+                          done ? 'bg-emerald-900/60 border-emerald-400 text-emerald-100' : 'bg-slate-800 border-slate-700 hover:border-amber-400 text-slate-200'
+                        }">
+                          <i class="fa-solid ${done ? 'fa-circle-check text-emerald-400' : item.icon + ' text-amber-400'} mt-0.5 shrink-0"></i>
+                          <div>
+                            <p class="text-xs font-black">${item.title}</p>
+                            <p class="text-[11px] text-slate-300 leading-snug mt-0.5">${item.desc}</p>
+                          </div>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ---------- SLIDE 7: 반짝 O/X 퀴즈 5문항 (55~60분) ---------- */
+      else if (currentSlideIdx === 7) {
+        const revealedCount = revealedQuizzes.size;
+        html = `
+          <div class="flex-1 flex flex-col p-6 sm:p-9 justify-between bg-emerald-50/40 slide-animate">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs sm:text-sm font-extrabold text-emerald-700 bg-emerald-100 border border-emerald-200 px-3 py-1 rounded-full">⭕❌ 몸으로 푸는 5문제 복습 퀴즈</span>
+                <h2 class="font-cute text-3xl sm:text-4xl text-slate-900 mt-1.5">딩동댕! 반짝 O/X 퀴즈</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="bg-white border border-emerald-200 text-emerald-700 text-xs font-black px-3 py-1.5 rounded-lg">확인 완료 ${revealedCount} / ${m.quizzes.length}</span>
+                <button onclick="revealAllQuizzes()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">정답 모두 보기</button>
+                <span class="bg-emerald-100 text-emerald-800 text-xs font-black px-3 py-1.5 rounded-full">⏱️ 55~60분 (5분)</span>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 my-4 flex-1 flex flex-col justify-center">
+              ${m.quizzes.map((qz, idx) => {
+                const shown = revealedQuizzes.has(idx);
+                const isO = qz.a === 'O';
+                return `
+                  <div class="bg-white rounded-2xl p-3.5 sm:p-4 border-2 ${shown ? (isO ? 'border-emerald-400 bg-emerald-50/30' : 'border-rose-400 bg-rose-50/30') : 'border-slate-200'} shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition">
+                    <div class="flex-1">
+                      <div class="flex items-start gap-2.5">
+                        <span class="bg-slate-900 text-white font-cute text-base px-2.5 py-0.5 rounded-lg shrink-0">Q${idx + 1}</span>
+                        <p class="text-sm sm:text-lg font-bold text-slate-900 leading-snug">${qz.q}</p>
+                      </div>
+                      ${shown ? `
+                        <p class="pop-reveal mt-1.5 ml-10 text-xs sm:text-sm font-bold ${isO ? 'text-emerald-700' : 'text-rose-700'}">
+                          <i class="fa-solid fa-circle-check mr-1"></i>${qz.explain}
+                        </p>
+                      ` : ''}
+                    </div>
+                    <div class="shrink-0 flex justify-end">
+                      ${shown ? `
+                        <div class="pop-reveal w-16 h-11 rounded-xl flex items-center justify-center font-cute text-3xl shadow-inner ${
+                          isO ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'
+                        }">${qz.a}</div>
+                      ` : `
+                        <button onclick="revealQuiz(${idx})" class="bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-900 font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition flex items-center gap-1.5">
+                          <i class="fa-solid fa-wand-sparkles"></i><span>정답 확인</span>
+                        </button>
+                      `}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="text-center text-xs sm:text-sm font-bold text-slate-500">
+              🙆 머리 위로 동그라미(O) · 🙅 팔로 엑스(X)를 만든 뒤 선생님이 [정답 확인]을 눌러 주세요!
+            </div>
+          </div>
+        `;
+      }
+
+      /* ---------- SLIDE 8: 완성 로봇 체험 게임 & 미션 챌린지 (60~73분) ---------- */
+      else if (currentSlideIdx === 8) {
+        const gMin = String(Math.floor(gameSeconds / 60)).padStart(2, '0');
+        const gSec = String(gameSeconds % 60).padStart(2, '0');
+        const gRunning = gameInterval !== null;
+
+        html = `
+          <div class="flex-1 flex flex-col p-6 sm:p-9 justify-between bg-purple-50/40 slide-animate">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs sm:text-sm font-extrabold text-purple-700 bg-purple-100 border border-purple-200 px-3 py-1 rounded-full">🏆 완성 로봇 체험 경기 & 보너스 미션</span>
+                <h2 class="font-cute text-3xl sm:text-4xl text-slate-900 mt-1.5">${m.gameTitle}</h2>
+                <p class="text-sm sm:text-base text-slate-600 font-medium">${m.gameSubtitle}</p>
+              </div>
+              <span class="bg-purple-600 text-white text-xs font-black px-3.5 py-1.5 rounded-full shadow-sm">⏱️ 60~73분 (13분)</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-4 flex-1 items-stretch">
+              <!-- Left: 3 Game Rounds + Safety -->
+              <div class="lg:col-span-7 flex flex-col justify-between gap-3">
+                ${m.gameRounds.map((rd, idx) => `
+                  <div class="bg-white rounded-2xl p-4 border-2 ${idx === 0 ? 'border-indigo-200' : idx === 1 ? 'border-purple-300' : 'border-amber-300 bg-amber-50/40'} shadow-sm flex-1 flex flex-col justify-center">
+                    <span class="inline-block w-fit ${idx === 0 ? 'bg-indigo-100 text-indigo-800' : idx === 1 ? 'bg-purple-600 text-white' : 'bg-amber-400 text-slate-900'} text-xs font-black px-3 py-0.5 rounded-full mb-1.5">${rd.name}</span>
+                    <p class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed">${rd.desc}</p>
+                  </div>
+                `).join('')}
+
+                <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold text-rose-800 flex items-center gap-2.5">
+                  <i class="fa-solid fa-shield-heart text-rose-500 text-lg shrink-0"></i>
+                  <span>안전 약속: ${m.gameSafety}</span>
+                </div>
+              </div>
+
+              <!-- Right: Live Team Scoreboard + Mini Game Timer -->
+              <div class="lg:col-span-5 flex flex-col gap-4">
+                <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm flex-1 flex flex-col justify-between">
+                  <div class="flex items-center justify-between mb-2">
+                    <h3 class="font-cute text-xl text-slate-900"><i class="fa-solid fa-ranking-star text-amber-500 mr-1.5"></i>교실 팀 점수판</h3>
+                    <button onclick="resetScores()" class="text-xs font-bold text-slate-400 hover:text-slate-700">초기화</button>
+                  </div>
+                  <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3 text-center">
+                      <p class="font-cute text-lg text-sky-800">🔵 A팀</p>
+                      <p id="scoreA" class="font-cute text-5xl text-sky-600 my-1">${scores.A}</p>
+                      <div class="flex justify-center gap-1.5 mt-2">
+                        <button onclick="addScore('A', -1)" class="w-8 h-8 rounded-lg bg-white border border-sky-200 text-sky-700 font-black hover:bg-sky-100">-</button>
+                        <button onclick="addScore('A', 1)" class="flex-1 h-8 rounded-lg bg-sky-600 text-white font-black hover:bg-sky-500">+1점</button>
+                      </div>
+                    </div>
+                    <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-3 text-center">
+                      <p class="font-cute text-lg text-rose-800">🔴 B팀</p>
+                      <p id="scoreB" class="font-cute text-5xl text-rose-600 my-1">${scores.B}</p>
+                      <div class="flex justify-center gap-1.5 mt-2">
+                        <button onclick="addScore('B', -1)" class="w-8 h-8 rounded-lg bg-white border border-rose-200 text-rose-700 font-black hover:bg-rose-100">-</button>
+                        <button onclick="addScore('B', 1)" class="flex-1 h-8 rounded-lg bg-rose-600 text-white font-black hover:bg-rose-500">+1점</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-slate-900 text-white rounded-3xl p-4 shadow-md flex items-center justify-between gap-3">
+                  <div>
+                    <p class="text-[11px] font-bold text-purple-300">라운드 타이머</p>
+                    <p id="gameTimerDisplay" class="font-cute text-4xl text-amber-300 leading-none mt-1">${gMin}:${gSec}</p>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5 justify-end">
+                    <button onclick="toggleGameTimer()" class="${gRunning ? 'bg-rose-500' : 'bg-emerald-500'} text-slate-950 font-black text-xs px-3 py-1.5 rounded-lg">
+                      ${gRunning ? '일시정지' : '시작'}
+                    </button>
+                    <button onclick="resetGameTimer(1)" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">1분</button>
+                    <button onclick="resetGameTimer(3)" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">3분</button>
+                    <button onclick="resetGameTimer(5)" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">5분</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ---------- SLIDE 9: NEW! 창의 개조 & 활동지·가정 연계 (73~77분) ---------- */
+      else if (currentSlideIdx === 9) {
+        html = `
+          <div class="flex-1 flex flex-col p-6 sm:p-9 justify-between bg-pink-50/40 slide-animate gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs sm:text-sm font-extrabold text-pink-700 bg-pink-100 border border-pink-200 px-3 py-1 rounded-full">🎨 상상력 쑥쑥 · 메이커 확장</span>
+                <h2 class="font-cute text-3xl sm:text-4xl text-slate-900 mt-1.5">내 ${m.shortName}을 업그레이드한다면?</h2>
+              </div>
+              <span class="bg-pink-600 text-white text-xs font-black px-3 py-1.5 rounded-full">⏱️ 73~77분 (4분)</span>
+            </div>
+
+            <!-- 3 Creative Upgrade Ideas -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${m.creativeIdeas.map((ci, idx) => `
+                <div class="bg-white rounded-3xl p-5 border-2 border-pink-200 shadow-sm flex flex-col gap-2.5">
+                  <div class="flex items-center justify-between">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${m.themeGradient} text-white flex items-center justify-center text-xl shadow">
+                      <i class="fa-solid ${ci.icon}"></i>
+                    </div>
+                    <span class="text-xs font-black text-pink-600 bg-pink-50 px-2.5 py-1 rounded-full">아이디어 ${idx + 1}</span>
+                  </div>
+                  <h3 class="font-cute text-2xl text-slate-900">${ci.title}</h3>
+                  <p class="text-sm text-slate-600 font-medium leading-relaxed">${ci.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Worksheet Guide + Home Share -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <div class="lg:col-span-5 bg-white rounded-3xl p-5 border-2 border-amber-200 shadow-sm flex flex-col justify-center">
+                <p class="font-cute text-xl text-amber-800 mb-2"><i class="fa-solid fa-pen-to-square text-amber-500 mr-1.5"></i>오늘의 활동지 마무리 미션</p>
+                <p class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed">${m.worksheetGuide}</p>
+              </div>
+              <div class="lg:col-span-7 bg-slate-900 text-white rounded-3xl p-5 shadow-md">
+                <p class="font-cute text-xl text-amber-300 mb-2"><i class="fa-solid fa-house-heart text-pink-400 mr-1.5"></i>집에 가서 가족에게 자랑할 3가지!</p>
+                <ul class="space-y-1.5">
+                  ${m.homeSharePoints.map((hp, i) => `
+                    <li class="text-xs sm:text-sm text-slate-100 font-medium flex items-start gap-2">
+                      <span class="text-amber-400 font-black">${i + 1}.</span>
+                      <span>${hp}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ---------- SLIDE 10: 마무리 & 8종 정복 지도·칭찬 도장 (77~80분) ---------- */
+      else if (currentSlideIdx === 10) {
+        const nextModel = models[(currentModelIdx + 1) % models.length];
+        html = `
+          <div class="flex-1 flex flex-col bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-6 sm:p-9 justify-between slide-animate gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="bg-amber-400 text-slate-900 text-xs sm:text-sm font-black px-3.5 py-1.5 rounded-full">
+                ⭐ 80분 수업 완료 · 꼬마 로봇 박사!
+              </span>
+              <span class="bg-white/15 text-slate-200 text-xs font-bold px-3 py-1.5 rounded-full">⏱️ 77~80분 (3분)</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+              <div class="md:col-span-8 space-y-3 text-center md:text-left">
+                <h2 class="font-cute text-3xl sm:text-5xl text-amber-300">오늘의 ${m.name} 수업 참 잘했어요! 🎉</h2>
+                <p class="text-slate-300 text-sm sm:text-base">오늘 우리가 배운 4가지 핵심 키워드를 큰 소리로 함께 외쳐 볼까요?</p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-2.5 pt-1">
+                  ${m.recapKeywords.map((kw, i) => `
+                    <span class="bg-white/10 border border-amber-400/50 text-white font-cute text-lg sm:text-xl px-4 py-2 rounded-2xl">
+                      ${i + 1}. ${kw}
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="md:col-span-4 flex justify-center">
+                ${renderModelPhotoBox(m, { sizeClass: 'w-44 h-36 sm:w-52 sm:h-44' })}
+              </div>
+            </div>
+
+            <!-- 8-Model Conquest Strip -->
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+              <p class="text-xs font-bold text-amber-300 mb-2"><i class="fa-solid fa-trophy mr-1"></i>코어로봇테크닉 8종 정복 지도 (클릭해서 다른 로봇 보기)</p>
+              <div class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+                ${models.map((item, idx) => `
+                  <button onclick="selectModel(${idx})" class="rounded-xl p-1.5 text-center transition border ${
+                    idx === currentModelIdx ? 'bg-amber-400/20 border-amber-400 scale-105' : 'bg-white/10 border-white/10 hover:bg-white/20'
+                  }">
+                    <img src="${getActivePhotoSrc(item)}" alt="${item.shortName}" class="w-full h-11 object-contain bg-white rounded-lg p-0.5 mb-1" />
+                    <p class="text-[10px] font-bold truncate ${idx === currentModelIdx ? 'text-amber-300' : 'text-slate-200'}">${item.id}.${item.shortName}</p>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-2 text-xs font-bold text-slate-300">
+                <span class="bg-white/10 px-3 py-1.5 rounded-xl">1️⃣ 활동지 마무리</span>
+                <span class="bg-white/10 px-3 py-1.5 rounded-xl">2️⃣ 스위치 OFF · 부품 정리</span>
+                <span class="bg-white/10 px-3 py-1.5 rounded-xl">3️⃣ 선생님 칭찬 도장!</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="goToSlide(0)" class="bg-slate-700 hover:bg-slate-600 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition">
+                  <i class="fa-solid fa-rotate-left mr-1"></i>처음으로
+                </button>
+                <button onclick="selectModel(${(currentModelIdx + 1) % models.length})" class="bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs sm:text-sm font-black px-4 py-2 rounded-xl transition shadow-lg">
+                  다음 호: ${nextModel.emoji} ${nextModel.id}. ${nextModel.shortName} <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      canvas.innerHTML = html;
+      renderTimelineBar();
+      renderSlideDots();
+      updateScriptDrawerContent();
+    }
+
+    /* =========================================================================
+       6. PHOTO LIGHTBOX & 8-MODEL GALLERY MODAL
+    ========================================================================= */
+    let activePhotoModalModelIdx = 0;
+
+    function openPhotoModal(modelIdx) {
+      activePhotoModalModelIdx = modelIdx;
+      updatePhotoModalContent();
+      const modal = document.getElementById('photoModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function updatePhotoModalContent() {
+      const m = models[activePhotoModalModelIdx];
+      const hasReal = Boolean(m.realPhoto);
+      const useReal = photoMode === 'real' && hasReal;
+
+      document.getElementById('photoModalTitle').textContent = `${m.emoji} ${m.id}. ${m.name}`;
+      document.getElementById('photoModalBadge').textContent = useReal ? '📷 완성 실사 사진' : '🧩 3D 완성 모형';
+      document.getElementById('photoModalImg').src = useReal ? m.realPhoto : m.completedPhoto;
+      document.getElementById('photoModalMeta').innerHTML = `난이도 <strong class="text-slate-900">${m.difficultyLabel}</strong> · 총 <strong class="text-slate-900">${m.assemblyStepsCount}단계</strong> · ${m.steamTags.join(' / ')}`;
+      document.getElementById('photoModalPdfLink').href = m.pdfPath;
+
+      const switchBar = document.getElementById('photoModalSwitchBar');
+      if (hasReal) {
+        switchBar.innerHTML = `
+          <button onclick="setPhotoMode('3d')" class="px-3.5 py-1.5 rounded-full text-xs font-black transition ${!useReal ? 'bg-slate-900 text-white' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'}">🧩 3D 완성 모형</button>
+          <button onclick="setPhotoMode('real')" class="px-3.5 py-1.5 rounded-full text-xs font-black transition ${useReal ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'}">📷 완성 실사 사진</button>
+        `;
+      } else {
+        switchBar.innerHTML = `
+          <span class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+            🧩 단계별 조립도 공식 완성 모형 (향후 <code class="text-slate-700">images/photos/</code>에 실사 사진 추가 가능)
+          </span>
+        `;
+      }
+    }
+
+    function setPhotoMode(mode) {
+      photoMode = mode;
+      updatePhotoModalContent();
+      renderSlide();
+    }
+
+    function closePhotoModal() {
+      const modal = document.getElementById('photoModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openGalleryModal() {
+      const body = document.getElementById('galleryModalBody');
+      body.innerHTML = models.map((m, idx) => `
+        <div class="bg-white rounded-2xl border-2 ${idx === currentModelIdx ? 'border-amber-400 ring-2 ring-amber-200' : 'border-slate-200 hover:border-sky-400'} overflow-hidden shadow-sm flex flex-col transition">
+          <div class="relative bg-white p-4 h-44 flex items-center justify-center cursor-pointer group border-b border-slate-100" onclick="openPhotoModal(${idx})">
+            <img src="${getActivePhotoSrc(m)}" alt="${m.name}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition" />
+            <span class="absolute top-2.5 left-2.5 bg-slate-900 text-amber-300 text-[11px] font-black px-2 py-0.5 rounded-full">${m.id}호</span>
+            <span class="absolute top-2.5 right-2.5 bg-slate-100 text-slate-700 text-[10px] font-bold px-2 py-0.5 rounded-full border border-slate-200">${m.difficultyLabel}</span>
+            ${m.demoVideos && m.demoVideos.length > 0 ? `<span class="absolute bottom-2 right-2 bg-emerald-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full"><i class="fa-solid fa-video mr-0.5"></i>영상</span>` : ''}
+          </div>
+          <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
+            <div>
+              <h3 class="font-cute text-xl text-slate-900">${m.emoji} ${m.name}</h3>
+              <p class="text-xs text-slate-500 font-medium mt-0.5">${m.themeBadge}</p>
+            </div>
+            <div class="flex items-center gap-1.5 pt-1">
+              <button onclick="closeGalleryModal(); selectModel(${idx});" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-2 rounded-xl transition">수업 열기</button>
+              ${m.demoVideos && m.demoVideos.length > 0 ? `
+                <button onclick="openDemoVideoModal(${idx}, 0)" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-xs font-bold px-2.5 py-2 rounded-xl transition" title="작동 영상 보기">
+                  <i class="fa-solid fa-video"></i>
+                </button>
+              ` : ''}
+              <button onclick="openPhotoModal(${idx})" class="bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-bold px-2.5 py-2 rounded-xl transition" title="크게 보기">
+                <i class="fa-solid fa-magnifying-glass-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      const modal = document.getElementById('galleryModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openDemoVideoModal(modelIdx, videoIdx = 0) {
+      const m = models[modelIdx];
+      if (!m.demoVideos || m.demoVideos.length === 0) return;
+      const vid = m.demoVideos[videoIdx] || m.demoVideos[0];
+      document.getElementById('demoVideoTitle').textContent = `${m.emoji} ${vid.title}`;
+      const player = document.getElementById('demoVideoPlayer');
+      player.src = vid.src;
+      player.play().catch(() => {});
+
+      const playlist = document.getElementById('demoVideoPlaylist');
+      if (m.demoVideos.length > 1) {
+        playlist.innerHTML = `<span class="text-xs font-bold text-slate-400 mr-1">영상 선택:</span>` + m.demoVideos.map((v, i) => `
+          <button onclick="openDemoVideoModal(${modelIdx}, ${i})" class="px-3 py-1 rounded-lg text-xs font-bold transition ${
+            i === videoIdx ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+          }">${i + 1}. ${v.title.split('·')[1]?.trim() || v.title}</button>
+        `).join('');
+      } else {
+        playlist.innerHTML = `<span class="text-xs text-slate-400">💡 완성된 ${m.name}이(가) 실제로 움직이는 모습입니다.</span>`;
+      }
+
+      const modal = document.getElementById('demoVideoModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDemoVideoModal() {
+      const player = document.getElementById('demoVideoPlayer');
+      player.pause();
+      player.src = '';
+      const modal = document.getElementById('demoVideoModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeGalleryModal() {
+      const modal = document.getElementById('galleryModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* =========================================================================
+       7. TEACHER SCRIPT DRAWER & 80-MINUTE CURRICULUM MODAL
+    ========================================================================= */
+    function updateScriptDrawerContent() {
+      const m = models[currentModelIdx];
+      const st = slideStages[currentSlideIdx];
+      const scripts = [
+        { title: `${m.id}. ${m.name} — 1. 도입 (0~5분)`, script: m.openingScript, tip: `• 학습 목표: ${m.learningGoal}\n• 준비물: ${m.materials}\n• 완성 모형 사진을 클릭해 크게 보여주며 흥미를 끌어주세요.` },
+        { title: `${m.id}. ${m.name} — 2. 메인 스토리 (5~11분)`, script: m.storyScript, tip: `• 4개의 스토리 카드를 천천히 읽어주며 아이들의 경험을 물어보세요.\n• 생각 질문: "${m.storyTalkQuestion}"` },
+        { title: `${m.id}. ${m.name} — 3. 깜짝 비밀 4가지 (11~15분)`, script: m.secretsScript, tip: '• 4개의 선물 카드를 한 번에 열지 말고, 아이들이 추측한 뒤 하나씩 클릭해 공개하세요!' },
+        { title: `${m.id}. ${m.name} — 4. 유튜브 영상 시청 (15~20분)`, script: m.videoScript, tip: '• 시청 전 체크 포인트를 먼저 읽어주면 영상 집중도가 크게 올라갑니다.\n• 화면 재생이 제한된 영상은 [유튜브 새 창 열기]를 바로 클릭하세요.' },
+        { title: `${m.id}. ${m.name} — 5. 과학 원리 & 1분 실험 (20~25분)`, script: m.principleScript, tip: `• 즉석 실험: ${m.experimentTitle}\n• 생활 속 과학 예시와 꼬마 과학 사전 단어를 쉽게 짚어주세요.` },
+        { title: `${m.id}. ${m.name} — 6. 완성 모형 & 부품 체크 (25~30분)`, script: m.modelOverviewScript, tip: `• 총 ${m.assemblyStepsCount}단계 (${m.difficultyLabel})\n• 실수 방지 TOP 3를 미리 짚어주면 조립 중 막히는 학생이 크게 줄어듭니다.` },
+        { title: `${m.id}. ${m.name} — 7. 집중 로봇 조립 (30~55분)`, script: m.assemblyScript, tip: '• 화면의 타이머를 켜고 조립을 진행하세요.\n• 완성 후 안 움직이는 학생은 화면 아래 [1분 고장 해결사] 4단계를 함께 체크합니다.' },
+        { title: `${m.id}. ${m.name} — 8. 반짝 O/X 퀴즈 5문항 (55~60분)`, script: m.quizScript, tip: '• "하나, 둘, 셋!" 신호 후 몸으로 O/X를 표현하게 한 뒤 [정답 확인] 버튼을 눌러 주세요.' },
+        { title: `${m.id}. ${m.name} — 9. 로봇 체험 게임 (60~73분)`, script: m.gameScript, tip: '• ROUND 1(연습) → ROUND 2(본선) → BONUS 미션 순으로 진행하세요.\n• 교실 팀 점수판과 라운드 타이머를 적극 활용하세요!' },
+        { title: `${m.id}. ${m.name} — 10. 창의 개조 & 활동지 (73~77분)`, script: m.creativeScript, tip: `• 활동지 안내: ${m.worksheetGuide}\n• 집에 가서 가족에게 자랑할 3가지를 함께 읽어주며 학습 내용을 정착시킵니다.` },
+        { title: `${m.id}. ${m.name} — 11. 마무리 & 도장 (77~80분)`, script: m.wrapScript, tip: '• 배터리 스위치를 반드시 OFF로 끄도록 지도하세요.\n• 8종 정복 지도를 보며 다음 시간 로봇에 대한 기대감을 높여주세요!' }
+      ];
+
+      const info = scripts[currentSlideIdx];
+      document.getElementById('drawerSlideTitle').textContent = `${info.title} (${st.time})`;
+      document.getElementById('drawerScriptText').textContent = info.script;
+      document.getElementById('drawerTipText').textContent = info.tip;
+    }
+
+    function toggleScriptDrawer() {
+      isScriptOpen = !isScriptOpen;
+      const drawer = document.getElementById('scriptDrawer');
+      const btnText = document.getElementById('scriptToggleText');
+      if (isScriptOpen) {
+        drawer.classList.remove('translate-y-full');
+        btnText.textContent = '선생님 대본 닫기';
+      } else {
+        drawer.classList.add('translate-y-full');
+        btnText.textContent = '선생님 대본 열기';
+      }
+    }
+
+    function openCurriculumModal() {
+      const m = models[currentModelIdx];
+      document.getElementById('modalPlanTitle').textContent = `${m.emoji} ${m.id}. ${m.name} — 80분 확장 수업 교안`;
+      document.getElementById('modalPlanBody').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+          <div class="md:col-span-3 bg-slate-50 border border-slate-200 rounded-2xl p-3 flex flex-col items-center">
+            <img src="${m.completedPhoto}" alt="${m.name}" class="h-24 object-contain" />
+            <span class="text-[11px] font-black text-slate-600 mt-1">${m.difficultyLabel} · ${m.assemblyStepsCount}단계</span>
+          </div>
+          <div class="md:col-span-9 grid grid-cols-1 gap-2.5">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
+              <p class="text-xs font-black text-emerald-700 mb-1">🎯 학습 목표 (${m.steamTags.join(' · ')})</p>
+              <p class="text-sm font-bold text-slate-800 leading-relaxed">${m.learningGoal}</p>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5">
+              <p class="text-xs font-black text-amber-800 mb-1">🧰 수업 준비물</p>
+              <p class="text-sm font-bold text-slate-800 leading-relaxed">${m.materials}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="p-3 w-28">시간 (80분)</th>
+                <th class="p-3 w-28">단계</th>
+                <th class="p-3">세부 교육 내용 및 활동</th>
+                <th class="p-3 w-24 text-center">슬라이드</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="bg-white">
+                <td class="p-3 font-bold text-sky-700">0~5분 (5분)</td>
+                <td class="p-3 font-bold">도입·흥미</td>
+                <td class="p-3">완성 모형 만남 + 호기심 질문("${m.openingQuestion}") + 몸풀기 미션</td>
+                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(0);" class="text-xs bg-slate-100 hover:bg-slate-200 font-bold px-2.5 py-1 rounded-lg">1번 이동</button></td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-3 font-bold text-sky-700">5~15분 (10분)</td>
+                <td class="p-3 font-bold">스토리 & 비밀</td>
+                <td class="p-3"><strong>${m.storyTitle}</strong> (4단계 스토리 + 생각 질문) + 깜짝 비밀 카드 4가지</td>
+                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(1);" class="text-xs bg-slate-100 hover:bg-slate-200 font-bold px-2.5 py-1 rounded-lg">2~3번</button></td>
+              </tr>
+              <tr class="bg-white">
+                <td class="p-3 font-bold text-red-600">15~20분 (5분)</td>
+                <td class="p-3 font-bold">유튜브 영상</td>
+                <td class="p-3">
+                  <div>① ${m.videos[0].title} (${m.videos[0].duration})</div>
+                  <div class="text-xs text-slate-500 mt-0.5">② ${m.videos[1].title} (${m.videos[1].duration}) + 시청 후 3문항 토크</div>
+                </td>
+                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(3);" class="text-xs bg-red-50 text-red-700 hover:bg-red-100 font-bold px-2.5 py-1 rounded-lg">4번 이동</button></td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-3 font-bold text-indigo-700">20~25분 (5분)</td>
+                <td class="p-3 font-bold">과학 원리</td>
+                <td class="p-3"><strong>${m.principleTitle}</strong> + 생활 속 과학 3가지 + 단어 사전 + ${m.experimentTitle}</td>
+                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(4);" class="text-xs bg-slate-100 hover:bg-slate-200 font-bold px-2.5 py-1 rounded-lg">5번 이동</button></td>
+              </tr>
+              <tr class="bg-teal-50/70">
+                <td class="p-3 font-bold text-teal-800">25~30분 (5분)</td>
+                <td class="p-3 font-bold text-teal-900">모형·부품</td>
+                <td class="p-3">완성 모형 관찰 (${m.assemblyStepsCount}단계) + 핵심 부품 4종 + 실수 방지 TOP 3</td>
+                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(5);" class="text-xs bg-teal-600 text-white hover:bg-teal-500 font-bold px-2.5 py-1 rounded-lg">6번 이동</button></td>
+              </tr>
+              <tr class="bg-amber-50">
+                <td class="p-3 font-black text-amber-800">30~55분 (25분)</td>
+                <td class="p-3 font-black text-amber-900">로봇 조립</td>
+                <td class="p-3 font-medium">5가지 조립 약속 체크 → <strong>타이머 집중 조립</strong> + 1분 고장 해결사 자가 점검</td>
+                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(6);" class="text-xs bg-amber-400 text-slate-900 hover:bg-amber-300 font-black px-2.5 py-1 rounded-lg">7번 이동</button></td>
+              </tr>
+              <tr class="bg-white">
+                <td class="p-3 font-bold text-emerald-700">55~60분 (5분)</td>
+                <td class="p-3 font-bold">O/X 퀴즈</td>
+                <td class="p-3">몸으로 푸는 반짝 O/X 퀴즈 <strong>5문항</strong> (스토리·생태·과학 원리 종합 복습)</td>
+                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(7);" class="text-xs bg-slate-100 hover:bg-slate-200 font-bold px-2.5 py-1 rounded-lg">8번 이동</button></td>
+              </tr>
+              <tr class="bg-purple-50">
+                <td class="p-3 font-black text-purple-800">60~73분 (13분)</td>
+                <td class="p-3 font-black text-purple-900">로봇 게임</td>
+                <td class="p-3"><strong>${m.gameTitle}</strong><br/><span class="text-xs text-slate-600">${m.gameRounds.map(r => r.name).join(' → ')}</span></td>
+                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(8);" class="text-xs bg-purple-600 text-white hover:bg-purple-500 font-bold px-2.5 py-1 rounded-lg">9번 이동</button></td>
+              </tr>
+              <tr class="bg-pink-50/70">
+                <td class="p-3 font-bold text-pink-700">73~77분 (4분)</td>
+                <td class="p-3 font-bold">창의 개조</td>
+                <td class="p-3">로봇 업그레이드 아이디어 3가지 + 활동지 마무리 + 가족 자랑 포인트</td>
+                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(9);" class="text-xs bg-pink-600 text-white hover:bg-pink-500 font-bold px-2.5 py-1 rounded-lg">10번 이동</button></td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-3 font-bold text-slate-700">77~80분 (3분)</td>
+                <td class="p-3 font-bold">정리·마무리</td>
+                <td class="p-3">핵심 키워드 4가지 복습, 8종 정복 지도, 스위치 OFF 정리 정돈, 칭찬 도장</td>
+                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(10);" class="text-xs bg-slate-100 hover:bg-slate-200 font-bold px-2.5 py-1 rounded-lg">11번 이동</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+      const modal = document.getElementById('curriculumModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCurriculumModal() {
+      const modal = document.getElementById('curriculumModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function downloadLessonSummary() {
+      const m = models[currentModelIdx];
+      const text = [
+        `====================================================`,
+        `코어로봇테크닉 8 in 1 초등 저학년 80분 확장 수업 교안`,
+        `모형: ${m.id}. ${m.name} (${m.themeBadge})`,
+        `난이도: ${m.difficultyLabel} / 총 ${m.assemblyStepsCount}단계 / STEAM: ${m.steamTags.join(', ')}`,
+        `====================================================`,
+        ``,
+        `[학습 목표] ${m.learningGoal}`,
+        `[준비물] ${m.materials}`,
+        ``,
+        `1. 도입 (0~5분)`,
+        `- 호기심 질문: ${m.openingQuestion}`,
+        `- 몸풀기 미션: ${m.warmupMission}`,
+        `- 대본: ${m.openingScript}`,
+        ``,
+        `2. 메인 스토리 (5~11분): ${m.storyTitle}`,
+        ...m.storyPoints.map((p, i) => `  ${i + 1}) ${p.title}: ${p.desc}`),
+        `- 생각 질문: ${m.storyTalkQuestion}`,
+        ``,
+        `3. 깜짝 비밀 4가지 (11~15분): ${m.secretsTitle}`,
+        ...m.secrets.map((s) => `  - ${s.tag} ${s.title}: ${s.desc}`),
+        ``,
+        `4. 유튜브 영상 시청 (15~20분)`,
+        ...m.videos.map((v, i) => `  - 영상${i + 1}: ${v.title} (${v.channel}, ${v.duration}) -> https://www.youtube.com/watch?v=${v.id}`),
+        `- 시청 포인트: ${m.videoWatchPoints.join(' / ')}`,
+        `- 시청 후 질문: ${m.videoQuestions.join(' / ')}`,
+        ``,
+        `5. 과학 원리 & 1분 실험 (20~25분): ${m.principleTitle}`,
+        ...m.principleSteps.map((s) => `  - ${s.step} ${s.title}: ${s.desc}`),
+        `- 생활 속 과학: ${m.realWorldExamples.map(e => `${e.title}(${e.desc})`).join(' / ')}`,
+        `- 꼬마 과학 사전: ${m.vocabList.map(v => `${v.word}: ${v.meaning}`).join(' / ')}`,
+        `- 1분 실험: ${m.experimentTitle} (${m.experimentDesc})`,
+        ``,
+        `6. 완성 모형 관찰 & 핵심 부품 (25~30분)`,
+        `- 핵심 부품: ${m.keyParts.map(k => `${k.name}(${k.role})`).join(' / ')}`,
+        `- 실수 방지 TOP 3:`,
+        ...m.commonMistakes.map((c, i) => `  ${i + 1}) ${c}`),
+        ``,
+        `7. 집중 로봇 조립 (30~55분 / 25분)`,
+        ...m.assemblyTips.map((t, i) => `  ${i + 1}) ${t}`),
+        ``,
+        `8. 반짝 O/X 퀴즈 5문항 (55~60분)`,
+        ...m.quizzes.map((q, i) => `  Q${i + 1}. ${q.q} -> 정답: ${q.a} (${q.explain})`),
+        ``,
+        `9. 완성 로봇 게임 (60~73분 / 13분): ${m.gameTitle}`,
+        ...m.gameRounds.map((r) => `  - ${r.name}: ${r.desc}`),
+        `- 안전 약속: ${m.gameSafety}`,
+        ``,
+        `10. 창의 개조 & 활동지 (73~77분)`,
+        ...m.creativeIdeas.map((c, i) => `  ${i + 1}) ${c.title}: ${c.desc}`),
+        `- 활동지 미션: ${m.worksheetGuide}`,
+        `- 가족 자랑 포인트: ${m.homeSharePoints.join(' / ')}`,
+        ``,
+        `11. 마무리 (77~80분)`,
+        `- 핵심 키워드: ${m.recapKeywords.join(', ')}`,
+        `- 대본: ${m.wrapScript}`
+      ].join('\n');
+
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `코어로봇_${m.id}_${m.shortName}_80분확장교안.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('📄 80분 확장 수업 교안(.txt) 파일이 저장되었습니다!');
+    }
+
+    /* =========================================================================
+       8. INTERACTIVE HANDLERS
+    ========================================================================= */
+    function selectModel(idx) {
+      currentModelIdx = idx;
+      currentSlideIdx = 0;
+      revealedSecrets.clear();
+      checkedTips.clear();
+      checkedTroubleshoot.clear();
+      revealedQuizzes.clear();
+      stopAssemblyTimer();
+      assemblySeconds = 25 * 60;
+      assemblyTotal = 25 * 60;
+      stopGameTimer();
+      gameSeconds = 3 * 60;
+      gameTotal = 3 * 60;
+      scores = { A: 0, B: 0 };
+      renderModelTabs();
+      renderSlide();
+      showToast(`${models[idx].emoji} ${models[idx].id}. ${models[idx].name} 수업을 열었습니다!`);
+    }
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= slideStages.length) return;
+      currentSlideIdx = idx;
+      renderSlide();
+    }
+
+    function prevSlide() {
+      if (currentSlideIdx > 0) {
+        currentSlideIdx--;
+        renderSlide();
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlideIdx < slideStages.length - 1) {
+        currentSlideIdx++;
+        renderSlide();
+      }
+    }
+
+    // Secrets reveal
+    function revealSecret(idx) {
+      revealedSecrets.add(idx);
+      SoundFX.pop();
+      renderSlide();
+    }
+    function revealAllSecrets() {
+      const len = models[currentModelIdx].secrets.length;
+      revealedSecrets = new Set(Array.from({ length: len }, (_, i) => i));
+      SoundFX.dingDong();
+      renderSlide();
+    }
+
+    // Assembly tips & Troubleshoot checkboxes
+    function toggleTipCheck(idx) {
+      if (checkedTips.has(idx)) checkedTips.delete(idx);
+      else {
+        checkedTips.add(idx);
+        SoundFX.pop();
+      }
+      renderSlide();
+    }
+
+    function toggleTroubleshoot(id) {
+      if (checkedTroubleshoot.has(id)) checkedTroubleshoot.delete(id);
+      else {
+        checkedTroubleshoot.add(id);
+        SoundFX.pop();
+      }
+      renderSlide();
+    }
+
+    // Quiz reveal
+    function revealQuiz(idx) {
+      revealedQuizzes.add(idx);
+      SoundFX.dingDong();
+      renderSlide();
+    }
+    function revealAllQuizzes() {
+      const len = models[currentModelIdx].quizzes.length;
+      revealedQuizzes = new Set(Array.from({ length: len }, (_, i) => i));
+      SoundFX.dingDong();
+      renderSlide();
+    }
+
+    // Assembly Timer
+    function updateAssemblyTimerUI() {
+      const disp = document.getElementById('assemblyTimerDisplay');
+      const bar = document.getElementById('assemblyProgressBar');
+      if (disp) {
+        const m = String(Math.floor(assemblySeconds / 60)).padStart(2, '0');
+        const s = String(assemblySeconds % 60).padStart(2, '0');
+        disp.textContent = `${m}:${s}`;
+        disp.className = `font-cute text-6xl tracking-wider ${assemblySeconds <= 300 ? 'text-rose-400' : 'text-amber-300'}`;
+      }
+      if (bar) {
+        const pct = Math.max(0, Math.min(100, (assemblySeconds / assemblyTotal) * 100));
+        bar.style.width = `${pct}%`;
+      }
+    }
+
+    function stopAssemblyTimer() {
+      if (assemblyInterval) {
+        clearInterval(assemblyInterval);
+        assemblyInterval = null;
+      }
+    }
+
+    function toggleAssemblyTimer() {
+      if (assemblyInterval) {
+        stopAssemblyTimer();
+        renderSlide();
+      } else {
+        if (assemblySeconds <= 0) {
+          assemblySeconds = 25 * 60;
+          assemblyTotal = 25 * 60;
+        }
+        SoundFX.pop();
+        assemblyInterval = setInterval(() => {
+          assemblySeconds--;
+          updateAssemblyTimerUI();
+          if (assemblySeconds <= 0) {
+            stopAssemblyTimer();
+            SoundFX.timerDone();
+            showToast('⏰ 조립 시간이 완료되었습니다! 이제 O/X 퀴즈로 이동해요!');
+            renderSlide();
+          }
+        }, 1000);
+        renderSlide();
+      }
+    }
+
+    function resetAssemblyTimer(minutes) {
+      stopAssemblyTimer();
+      assemblySeconds = minutes * 60;
+      assemblyTotal = minutes * 60;
+      renderSlide();
+      showToast(`⏱️ 조립 타이머를 ${minutes}분으로 설정했습니다.`);
+    }
+
+    // Game Timer & Team Scoreboard
+    function updateGameTimerUI() {
+      const disp = document.getElementById('gameTimerDisplay');
+      if (disp) {
+        const m = String(Math.floor(gameSeconds / 60)).padStart(2, '0');
+        const s = String(gameSeconds % 60).padStart(2, '0');
+        disp.textContent = `${m}:${s}`;
+      }
+    }
+
+    function stopGameTimer() {
+      if (gameInterval) {
+        clearInterval(gameInterval);
+        gameInterval = null;
+      }
+    }
+
+    function toggleGameTimer() {
+      if (gameInterval) {
+        stopGameTimer();
+        renderSlide();
+      } else {
+        if (gameSeconds <= 0) {
+          gameSeconds = 3 * 60;
+          gameTotal = 3 * 60;
+        }
+        SoundFX.pop();
+        gameInterval = setInterval(() => {
+          gameSeconds--;
+          updateGameTimerUI();
+          if (gameSeconds <= 0) {
+            stopGameTimer();
+            SoundFX.timerDone();
+            showToast('🏆 라운드 종료! 점수를 확인해 볼까요?');
+            renderSlide();
+          }
+        }, 1000);
+        renderSlide();
+      }
+    }
+
+    function resetGameTimer(minutes) {
+      stopGameTimer();
+      gameSeconds = minutes * 60;
+      gameTotal = minutes * 60;
+      renderSlide();
+    }
+
+    function addScore(team, delta) {
+      scores[team] = Math.max(0, scores[team] + delta);
+      if (delta > 0) SoundFX.point();
+      const el = document.getElementById(`score${team}`);
+      if (el) el.textContent = scores[team];
+    }
+
+    function resetScores() {
+      scores = { A: 0, B: 0 };
+      renderSlide();
+      showToast('팀 점수를 0점으로 초기화했습니다.');
+    }
+
+    // YouTube Inline Modal Player
+    function openVideoModal(videoId, title) {
+      document.getElementById('videoModalTitle').textContent = title;
+      document.getElementById('videoModalExternal').href = `https://www.youtube.com/watch?v=${videoId}`;
+      document.getElementById('videoIframe').src = `https://www.youtube.com/embed/${videoId}?rel=0`;
+      const modal = document.getElementById('videoModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVideoModal() {
+      document.getElementById('videoIframe').src = '';
+      const modal = document.getElementById('videoModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Classroom Fullscreen Presentation Mode (Monitor-Fit Scaling)
+    let isPseudoFullscreen = false;
+
+    function applyFullscreenScale() {
+      const isFs = Boolean(document.fullscreenElement) || isPseudoFullscreen;
+      const icon = document.getElementById('fullscreenIcon');
+      if (isFs) {
+        document.body.classList.add('is-fullscreen');
+        // Scale root font-size so Tailwind rem units fill the classroom monitor crisply
+        const availW = window.innerWidth;
+        const availH = Math.max(480, window.innerHeight - 46);
+        const scale = Math.max(1.0, Math.min(1.68, Math.min(availW / 1220, availH / 670)));
+        document.documentElement.style.fontSize = `${(16 * scale).toFixed(2)}px`;
+        if (icon) icon.className = 'fa-solid fa-compress';
+      } else {
+        document.body.classList.remove('is-fullscreen');
+        document.documentElement.style.fontSize = '';
+        if (icon) icon.className = 'fa-solid fa-expand';
+      }
+    }
+
+    function toggleFullscreen() {
+      try {
+        if (!document.fullscreenElement && !isPseudoFullscreen) {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().then(() => {
+              applyFullscreenScale();
+            }).catch(() => {
+              isPseudoFullscreen = true;
+              applyFullscreenScale();
+            });
+          } else {
+            isPseudoFullscreen = true;
+            applyFullscreenScale();
+          }
+        } else {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+          isPseudoFullscreen = false;
+          applyFullscreenScale();
+        }
+      } catch (e) {
+        isPseudoFullscreen = !isPseudoFullscreen;
+        applyFullscreenScale();
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) isPseudoFullscreen = false;
+      applyFullscreenScale();
+    });
+    window.addEventListener('resize', () => {
+      if (document.fullscreenElement || isPseudoFullscreen) {
+        applyFullscreenScale();
+      }
+    });
+
+    // Toast helper
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'pointer-events-none');
+      el.classList.add('opacity-100');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.add('opacity-0', 'pointer-events-none');
+        el.classList.remove('opacity-100');
+      }, 2800);
+    }
+
+    // Keyboard & Touch Swipe Support
+    function bindEvents() {
+      document.addEventListener('keydown', (e) => {
+        const videoOpen = !document.getElementById('videoModal').classList.contains('hidden');
+        const demoVideoOpen = !document.getElementById('demoVideoModal').classList.contains('hidden');
+        const planOpen = !document.getElementById('curriculumModal').classList.contains('hidden');
+        const photoOpen = !document.getElementById('photoModal').classList.contains('hidden');
+        const galleryOpen = !document.getElementById('galleryModal').classList.contains('hidden');
+        if (e.key === 'Escape') {
+          if (demoVideoOpen) closeDemoVideoModal();
+          if (photoOpen) closePhotoModal();
+          if (galleryOpen) closeGalleryModal();
+          if (videoOpen) closeVideoModal();
+          if (planOpen) closeCurriculumModal();
+          if (isScriptOpen) toggleScriptDrawer();
+          if (isPseudoFullscreen) { isPseudoFullscreen = false; applyFullscreenScale(); }
+          return;
+        }
+        if (videoOpen || demoVideoOpen || planOpen || photoOpen || galleryOpen) return;
+
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+          nextSlide();
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          prevSlide();
+        } else if (e.key === 'f' || e.key === 'F') {
+          toggleFullscreen();
+        }
+      });
+
+      // Touch swipe on slide canvas
+      let touchStartX = 0;
+      const canvas = document.getElementById('slideCanvas');
+      canvas.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      canvas.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 60) {
+          if (diff < 0) nextSlide();
+          else prevSlide();
+        }
+      }, { passive: true });
+    }
+
+    // Start App
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
