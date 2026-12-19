@@ -164,6 +164,10 @@
             <i class="fa-solid fa-clipboard-list"></i>
             <span>교안·알림장</span>
           </button>
+          <button onclick="openPptxModal()" class="bg-orange-600 hover:bg-orange-500 text-white text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow-sm" title="파워포인트(.pptx) 다운로드">
+            <i class="fa-solid fa-file-powerpoint"></i>
+            <span>PPTX</span>
+          </button>
           <button id="scriptToggleBtn" onclick="toggleScriptDrawer()" class="bg-amber-500 hover:bg-amber-400 text-slate-900 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow-sm">
             <i class="fa-solid fa-chalkboard-user"></i>
             <span id="scriptToggleText">선생님 대본 열기</span>
@@ -345,6 +349,10 @@
       <div class="bg-slate-50 border-t border-slate-200 px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
         <span class="text-xs text-slate-500 font-medium">💡 초급·중급·고급 단계를 전환하면 학습목표·루브릭·알림장이 자동 맞춤 변경됩니다.</span>
         <div class="flex flex-wrap items-center gap-2">
+          <button onclick="closeCurriculumModal(); openPptxModal();" class="bg-orange-600 hover:bg-orange-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+            <i class="fa-solid fa-file-powerpoint"></i>
+            <span>PPTX 다운로드</span>
+          </button>
           <button onclick="copyParentNotice()" class="bg-amber-500 hover:bg-amber-400 text-slate-900 text-xs sm:text-sm font-black px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
             <i class="fa-solid fa-copy"></i>
             <span>학부모 알림장 복사</span>
@@ -406,12 +414,34 @@
     </div>
   </div>
 
+  <!-- ==================== PPTX EXPORT MODAL ==================== -->
+  <div id="pptxModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6" onclick="if(event.target===this) closePptxModal()">
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold text-orange-400 uppercase tracking-wider">PowerPoint (.pptx) Export</span>
+          <h2 class="font-cute text-2xl mt-0.5">📊 파워포인트(.pptx) 교안 · 지도안 · 계획서 다운로드</h2>
+        </div>
+        <button onclick="closePptxModal()" class="bg-slate-800 hover:bg-slate-700 text-white w-9 h-9 rounded-full flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="pptxModalBody" class="p-5 sm:p-6 space-y-4 bg-slate-50"></div>
+      <div class="bg-white border-t border-slate-200 px-6 py-3 flex items-center justify-between text-xs text-slate-500 font-medium">
+        <span>💡 생성된 PPTX 파일에는 실사 사진·유튜브 링크·강사 대본(발표자 노트)이 모두 포함되며, PowerPoint에서 자유롭게 수정 가능합니다.</span>
+        <button onclick="closePptxModal()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition shrink-0 ml-2">닫기</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 z-[60]"></div>
 
-  <!-- External Curriculum Data (Base + 3-Level Extensions) -->
+  <!-- External Curriculum Data & PowerPoint Exporter -->
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
   <script src="data/models_data.js"></script>
   <script src="data/levels_data.js"></script>
+  <script src="data/pptx_exporter.js"></script>
 
   <script>
     /* =========================================================================
@@ -590,6 +620,8 @@
       renderSlide();
       const planOpen = !document.getElementById('curriculumModal').classList.contains('hidden');
       if (planOpen) openCurriculumModal();
+      const pptxOpen = !document.getElementById('pptxModal').classList.contains('hidden');
+      if (pptxOpen) openPptxModal();
       const info = levelMeta[levelKey];
       showToast(`${info.emoji} [${info.label}] ${info.grade} 과정으로 전환했습니다!`);
     }
@@ -1769,6 +1801,77 @@
       win.document.close();
     }
 
+    function openPptxModal() {
+      const m = getModelForLevel(currentModelIdx, currentLevel);
+      const lv = m.levelInfo;
+      document.getElementById('pptxModalBody').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm">
+          <div class="text-xs sm:text-sm font-bold text-slate-700">
+            다운로드할 수준 선택: <strong class="text-slate-900">${lv.emoji} ${lv.label} (${lv.grade})</strong>
+          </div>
+          <div class="inline-flex bg-slate-100 p-1 rounded-xl gap-1">
+            ${['beginner', 'intermediate', 'advanced'].map(k => {
+              const info = levelMeta[k];
+              return `<button onclick="setLevel('${k}')" class="px-3 py-1 rounded-lg text-xs font-black transition ${k === currentLevel ? info.badgeClass : 'text-slate-600 hover:bg-white'}">${info.emoji} ${info.label}</button>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <!-- 1. 차시별 수업 PPTX -->
+          <div class="bg-white rounded-2xl p-4 border-2 border-orange-200 shadow-sm flex flex-col justify-between gap-3">
+            <div>
+              <span class="bg-orange-100 text-orange-700 text-[11px] font-black px-2.5 py-0.5 rounded-full">12슬라이드 · 강사대본 포함</span>
+              <h3 class="font-cute text-xl text-slate-900 mt-2">① 현재 차시 수업 PPTX</h3>
+              <p class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">
+                <strong>${m.id}. ${m.name} (${lv.label})</strong>의 도입·스토리·비밀·유튜브·과학원리·부품·조립·퀴즈·경기·마무리 전체 슬라이드
+              </p>
+            </div>
+            <button onclick="PptxExporter.exportLessonPptx(currentModelIdx, currentLevel)" class="w-full bg-orange-600 hover:bg-orange-500 text-white text-xs sm:text-sm font-black py-2.5 rounded-xl transition flex items-center justify-center gap-1.5 shadow">
+              <i class="fa-solid fa-file-powerpoint"></i><span>현재 차시 PPTX 받기</span>
+            </button>
+          </div>
+
+          <!-- 2. 전체 8종 지도안 PPTX -->
+          <div class="bg-white rounded-2xl p-4 border-2 border-emerald-200 shadow-sm flex flex-col justify-between gap-3">
+            <div>
+              <span class="bg-emerald-100 text-emerald-700 text-[11px] font-black px-2.5 py-0.5 rounded-full">19슬라이드 · 8종 전차시</span>
+              <h3 class="font-cute text-xl text-slate-900 mt-2">② 전체 8종 지도안 PPTX</h3>
+              <p class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">
+                <strong>[${lv.label}]</strong> 01~08호 전체 3영역 목표, 실험, 핵심 부품·실수 방지, O/X 정답, 경기, 평가 루브릭 통합 지도안
+              </p>
+            </div>
+            <button onclick="PptxExporter.exportFullGuidePptx(currentLevel)" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-black py-2.5 rounded-xl transition flex items-center justify-center gap-1.5 shadow">
+              <i class="fa-solid fa-book-open"></i><span>전체 지도안 PPTX 받기</span>
+            </button>
+          </div>
+
+          <!-- 3. 연간 운영계획서 PPTX -->
+          <div class="bg-white rounded-2xl p-4 border-2 border-sky-200 shadow-sm flex flex-col justify-between gap-3">
+            <div>
+              <span class="bg-sky-100 text-sky-700 text-[11px] font-black px-2.5 py-0.5 rounded-full">7슬라이드 · 학교 제출용</span>
+              <h3 class="font-cute text-xl text-slate-900 mt-2">③ 연간 운영계획서 PPTX</h3>
+              <p class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">
+                방과후·늘봄학교 제안서용 <strong>[${lv.label}]</strong> 프로그램 개요, 8종 실사 갤러리, 차시별 계획표, 안전·평가 계획
+              </p>
+            </div>
+            <button onclick="PptxExporter.exportPlanPptx(currentLevel)" class="w-full bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-black py-2.5 rounded-xl transition flex items-center justify-center gap-1.5 shadow">
+              <i class="fa-solid fa-calendar-check"></i><span>운영계획서 PPTX 받기</span>
+            </button>
+          </div>
+        </div>
+      `;
+      const modal = document.getElementById('pptxModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePptxModal() {
+      const modal = document.getElementById('pptxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
     function closeCurriculumModal() {
       const modal = document.getElementById('curriculumModal');
       modal.classList.add('hidden');
@@ -2159,7 +2262,9 @@
         const planOpen = !document.getElementById('curriculumModal').classList.contains('hidden');
         const photoOpen = !document.getElementById('photoModal').classList.contains('hidden');
         const galleryOpen = !document.getElementById('galleryModal').classList.contains('hidden');
+        const pptxOpen = !document.getElementById('pptxModal').classList.contains('hidden');
         if (e.key === 'Escape') {
+          if (pptxOpen) closePptxModal();
           if (demoVideoOpen) closeDemoVideoModal();
           if (photoOpen) closePhotoModal();
           if (galleryOpen) closeGalleryModal();
@@ -2169,7 +2274,7 @@
           if (isPseudoFullscreen) { isPseudoFullscreen = false; applyFullscreenScale(); }
           return;
         }
-        if (videoOpen || demoVideoOpen || planOpen || photoOpen || galleryOpen) return;
+        if (videoOpen || demoVideoOpen || planOpen || photoOpen || galleryOpen || pptxOpen) return;
 
         if (e.key === 'ArrowRight' || e.key === 'PageDown') {
           nextSlide();
