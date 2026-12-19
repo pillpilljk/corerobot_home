@@ -430,8 +430,8 @@
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
           <div class="inline-flex bg-slate-800 p-0.5 rounded-xl border border-slate-700">
-            <button id="avModeSpreadBtn" onclick="setAssemblyViewMode('spread')" class="px-2.5 py-1 rounded-lg text-xs font-black transition">📖 가로 2쪽 펼침</button>
-            <button id="avModeSingleBtn" onclick="setAssemblyViewMode('single')" class="px-2.5 py-1 rounded-lg text-xs font-black transition">🔎 1쪽 크게 보기</button>
+            <button id="avModeWideBtn" onclick="setAssemblyViewMode('wide')" class="px-2.5 py-1 rounded-lg text-xs font-black transition">📐 가로 1쪽 크게(분할)</button>
+            <button id="avModeSpreadBtn" onclick="setAssemblyViewMode('spread')" class="px-2.5 py-1 rounded-lg text-xs font-black transition">📖 원본 2쪽 펼침</button>
           </div>
           <a id="avPdfLink" href="#" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black px-3 py-1.5 rounded-lg transition flex items-center gap-1">
             <i class="fa-solid fa-file-pdf"></i><span>원본 PDF</span>
@@ -489,6 +489,7 @@
   <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
   <script src="data/models_data.js"></script>
   <script src="data/levels_data.js"></script>
+  <script src="data/manual_slides.js"></script>
   <script src="data/pptx_exporter.js"></script>
 
   <script>
@@ -1865,11 +1866,11 @@
     }
 
     /* =========================================================================
-       6-B. HORIZONTAL SLIDE ASSEMBLY MANUAL VIEWER
+       6-B. HORIZONTAL SLIDE ASSEMBLY MANUAL VIEWER (WIDESCREEN SPLIT + SPREAD)
     ========================================================================= */
     let avModelIdx = 0;
-    let avPageIdx = 0; // 0-based page index
-    let avMode = 'spread'; // 'spread' (가로 2쪽 펼침) | 'single' (1쪽 크게 보기)
+    let avPageIdx = 0; // 0-based index (slide index in 'wide' mode, page index in 'spread' mode)
+    let avMode = 'wide'; // 'wide' (상하 분할 가로 1쪽 꽉 채움) | 'spread' (원본 2쪽 펼침)
 
     function openAssemblyViewer(modelIdx, pageIdx = 0) {
       avModelIdx = modelIdx;
@@ -1888,7 +1889,7 @@
 
     function setAssemblyViewMode(mode) {
       avMode = mode;
-      if (avMode === 'spread' && avPageIdx % 2 === 1) avPageIdx--;
+      avPageIdx = 0;
       renderAssemblyViewer();
     }
 
@@ -1902,11 +1903,18 @@
 
     function avNext() {
       const m = models[avModelIdx];
-      const total = m.manualPages || 8;
-      const step = avMode === 'spread' ? 2 : 1;
-      if (avPageIdx + step < total) {
-        avPageIdx += step;
-        renderAssemblyViewer();
+      if (avMode === 'wide' && typeof manualSlides !== 'undefined' && manualSlides[m.id]) {
+        const total = manualSlides[m.id].length;
+        if (avPageIdx + 1 < total) {
+          avPageIdx++;
+          renderAssemblyViewer();
+        }
+      } else {
+        const total = m.manualPages || 8;
+        if (avPageIdx + 2 < total) {
+          avPageIdx += 2;
+          renderAssemblyViewer();
+        }
       }
     }
 
@@ -1917,52 +1925,78 @@
 
     function renderAssemblyViewer() {
       const m = models[avModelIdx];
-      const total = m.manualPages || 8;
-      const isSpread = avMode === 'spread';
-      const p1 = avPageIdx + 1;
-      const p2 = isSpread && (avPageIdx + 1 < total) ? avPageIdx + 2 : null;
+      const hasWide = (typeof manualSlides !== 'undefined' && manualSlides[m.id] && manualSlides[m.id].length > 0);
+      const isWide = (avMode === 'wide') && hasWide;
 
       document.getElementById('avTitle').textContent = `${m.emoji} ${m.id}. ${m.name} (${m.assemblyStepsCount}단계)`;
-      document.getElementById('avPageBadge').textContent = p2 ? `${p1}~${p2}쪽 / 총 ${total}쪽` : `${p1}쪽 / 총 ${total}쪽`;
       document.getElementById('avPdfLink').href = m.pdfPath;
 
+      const wideBtn = document.getElementById('avModeWideBtn');
       const spreadBtn = document.getElementById('avModeSpreadBtn');
-      const singleBtn = document.getElementById('avModeSingleBtn');
-      spreadBtn.className = `px-2.5 py-1 rounded-lg text-xs font-black transition ${isSpread ? 'bg-teal-500 text-slate-950' : 'text-slate-300 hover:text-white'}`;
-      singleBtn.className = `px-2.5 py-1 rounded-lg text-xs font-black transition ${!isSpread ? 'bg-teal-500 text-slate-950' : 'text-slate-300 hover:text-white'}`;
+      if (wideBtn) wideBtn.className = `px-2.5 py-1 rounded-lg text-xs font-black transition ${isWide ? 'bg-teal-500 text-slate-950' : 'text-slate-300 hover:text-white'}`;
+      if (spreadBtn) spreadBtn.className = `px-2.5 py-1 rounded-lg text-xs font-black transition ${!isWide ? 'bg-teal-500 text-slate-950' : 'text-slate-300 hover:text-white'}`;
 
-      document.getElementById('avPrevBtn').disabled = avPageIdx <= 0;
-      document.getElementById('avNextBtn').disabled = isSpread ? (avPageIdx + 2 >= total) : (avPageIdx + 1 >= total);
-
-      const pad = (n) => String(n).padStart(2, '0');
       const stage = document.getElementById('avStage');
-      if (isSpread && p2) {
-        stage.innerHTML = `
-          <div class="h-full flex-1 flex items-center justify-end min-w-0">
-            <img src="images/manuals/${m.id}/p${pad(p1)}.jpg" alt="${p1}쪽" class="max-h-full max-w-full object-contain rounded-xl shadow-2xl bg-white" />
-          </div>
-          <div class="h-full flex-1 flex items-center justify-start min-w-0">
-            <img src="images/manuals/${m.id}/p${pad(p2)}.jpg" alt="${p2}쪽" class="max-h-full max-w-full object-contain rounded-xl shadow-2xl bg-white" />
-          </div>
-        `;
-      } else {
-        stage.innerHTML = `
-          <div class="h-full w-full flex items-center justify-center">
-            <img src="images/manuals/${m.id}/p${pad(p1)}.jpg" alt="${p1}쪽" class="max-h-full max-w-full object-contain rounded-xl shadow-2xl bg-white" />
-          </div>
-        `;
-      }
-
       const thumbs = document.getElementById('avThumbs');
-      thumbs.innerHTML = Array.from({ length: total }, (_, idx) => {
-        const active = isSpread ? (idx === avPageIdx || idx === avPageIdx + 1) : (idx === avPageIdx);
-        const label = idx === 0 ? '1쪽 (부품표)' : idx === total - 1 ? `${idx + 1}쪽 (끝)` : `${idx + 1}쪽`;
-        return `
-          <button onclick="avJump(${idx})" class="shrink-0 px-3 py-1 rounded-lg text-xs font-bold transition ${
-            active ? 'bg-amber-400 text-slate-950 shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-          }">${label}</button>
+
+      if (isWide) {
+        const list = manualSlides[m.id];
+        const total = list.length;
+        if (avPageIdx >= total) avPageIdx = 0;
+        const cur = list[avPageIdx];
+
+        document.getElementById('avPageBadge').textContent = `${cur.label}  (${avPageIdx + 1} / ${total})`;
+        document.getElementById('avPrevBtn').disabled = avPageIdx <= 0;
+        document.getElementById('avNextBtn').disabled = avPageIdx >= total - 1;
+
+        stage.innerHTML = `
+          <div class="h-full w-full flex items-center justify-center p-1">
+            <img src="${cur.src}" alt="${cur.label}" class="max-h-full max-w-full object-contain rounded-2xl shadow-2xl bg-white" />
+          </div>
         `;
-      }).join('');
+
+        thumbs.innerHTML = list.map((item, idx) => `
+          <button onclick="avJump(${idx})" class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold transition ${
+            idx === avPageIdx ? 'bg-amber-400 text-slate-950 shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+          }">${item.label}</button>
+        `).join('');
+      } else {
+        const total = m.manualPages || 8;
+        const p1 = avPageIdx + 1;
+        const p2 = (avPageIdx + 1 < total) ? avPageIdx + 2 : null;
+
+        document.getElementById('avPageBadge').textContent = p2 ? `${p1}~${p2}쪽 / 총 ${total}쪽` : `${p1}쪽 / 총 ${total}쪽`;
+        document.getElementById('avPrevBtn').disabled = avPageIdx <= 0;
+        document.getElementById('avNextBtn').disabled = (avPageIdx + 2 >= total);
+
+        const pad = (n) => String(n).padStart(2, '0');
+        if (p2) {
+          stage.innerHTML = `
+            <div class="h-full flex-1 flex items-center justify-end min-w-0">
+              <img src="images/manuals/${m.id}/p${pad(p1)}.jpg" alt="${p1}쪽" class="max-h-full max-w-full object-contain rounded-xl shadow-2xl bg-white" />
+            </div>
+            <div class="h-full flex-1 flex items-center justify-start min-w-0">
+              <img src="images/manuals/${m.id}/p${pad(p2)}.jpg" alt="${p2}쪽" class="max-h-full max-w-full object-contain rounded-xl shadow-2xl bg-white" />
+            </div>
+          `;
+        } else {
+          stage.innerHTML = `
+            <div class="h-full w-full flex items-center justify-center">
+              <img src="images/manuals/${m.id}/p${pad(p1)}.jpg" alt="${p1}쪽" class="max-h-full max-w-full object-contain rounded-xl shadow-2xl bg-white" />
+            </div>
+          `;
+        }
+
+        thumbs.innerHTML = Array.from({ length: total }, (_, idx) => {
+          const active = (idx === avPageIdx || idx === avPageIdx + 1);
+          const label = idx === 0 ? '1쪽 (부품표)' : `${idx + 1}쪽`;
+          return `
+            <button onclick="avJump(${idx})" class="shrink-0 px-3 py-1 rounded-lg text-xs font-bold transition ${
+              active ? 'bg-amber-400 text-slate-950 shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+            }">${label}</button>
+          `;
+        }).join('');
+      }
     }
 
     function openPptxModal() {
