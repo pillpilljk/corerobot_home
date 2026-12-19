@@ -35,7 +35,8 @@ const models = [
     completedPhoto: 'images/models/01_kai.png',
     realPhoto: 'images/photos/01_kai.png',
     demoVideos: [],
-    pdfPath: '단계별조립도/01.비행기봇_카이.pdf',
+    pdfPath: '단계별조립도/단품설명서_1.비행기봇카이.pdf',
+    manualPages: 8,
     difficulty: 1,
     difficultyLabel: '★☆☆ 입문',
     assemblyStepsCount: 22,
@@ -191,7 +192,8 @@ const models = [
       { title: '달팽이봇 꿈틀 · 대리석 바닥 주행 ②', src: '단계별조립도/사진_영상/02.달팽이봇_꿈틀_작동영상4.mp4' },
       { title: '달팽이봇 꿈틀 · 짧은 클립', src: '단계별조립도/사진_영상/02.달팽이봇_꿈틀_작동영상2.mp4' }
     ],
-    pdfPath: '단계별조립도/02.달팽이봇_꿈틀.pdf',
+    pdfPath: '단계별조립도/단품설명서_2.달팽이봇꿈틀.pdf',
+    manualPages: 8,
     difficulty: 1,
     difficultyLabel: '★☆☆ 입문',
     assemblyStepsCount: 21,
@@ -342,7 +344,8 @@ const models = [
     completedPhoto: 'images/models/03_poljjak.png',
     realPhoto: 'images/photos/03_poljjak.png',
     demoVideos: [],
-    pdfPath: '단계별조립도/03.개굴봇_폴짝.pdf',
+    pdfPath: '단계별조립도/단품설명서_3.개굴봇폴짝.pdf',
+    manualPages: 8,
     difficulty: 2,
     difficultyLabel: '★★☆ 초급',
     assemblyStepsCount: 25,
@@ -493,7 +496,8 @@ const models = [
     completedPhoto: 'images/models/04_bolt.png',
     realPhoto: 'images/photos/04_bolt.png',
     demoVideos: [],
-    pdfPath: '단계별조립도/04.도그봇_볼트.pdf',
+    pdfPath: '단계별조립도/단품설명서_4.도그봇볼트.pdf',
+    manualPages: 8,
     difficulty: 2,
     difficultyLabel: '★★☆ 초급',
     assemblyStepsCount: 26,
@@ -635,7 +639,7 @@ const models = [
   {
     id: '05',
     emoji: '🦗',
-    name: '여치봇 - 찌측',
+    name: '여치봇 - 찌륵',
     shortName: '여치봇',
     themeBadge: '무릎에 귀가 달린 풀숲의 꼬마 음악가',
     themeGradient: 'from-lime-600 to-green-700',
@@ -644,9 +648,10 @@ const models = [
     completedPhoto: 'images/models/05_jjicheuk.png',
     realPhoto: 'images/photos/05_jjicheuk.png',
     demoVideos: [
-      { title: '여치봇 찌측 · 실제 작동 영상', src: '단계별조립도/사진_영상/05.여치봇_찌측_작동영상.mp4' }
+      { title: '여치봇 찌륵 · 실제 작동 영상', src: '단계별조립도/사진_영상/05.여치봇_찌측_작동영상.mp4' }
     ],
-    pdfPath: '단계별조립도/05.여치봇_찌측.pdf',
+    pdfPath: '단계별조립도/단품설명서_5.여치봇찌륵.pdf',
+    manualPages: 8,
     difficulty: 2,
     difficultyLabel: '★★☆ 초급',
     assemblyStepsCount: 24,
@@ -799,7 +804,8 @@ const models = [
     demoVideos: [
       { title: '카우봇 우차 · 실제 작동 영상', src: '단계별조립도/사진_영상/06.카우봇_우차_작동영상.mp4' }
     ],
-    pdfPath: '단계별조립도/06.카우봇_우차.pdf',
+    pdfPath: '단계별조립도/단품설명서_6.카우봇우차.pdf',
+    manualPages: 10,
     difficulty: 2,
     difficultyLabel: '★★☆ 중급',
     assemblyStepsCount: 29,
@@ -950,7 +956,8 @@ const models = [
     completedPhoto: 'images/models/07_pinping.png',
     realPhoto: 'images/photos/07_pinping.png',
     demoVideos: [],
-    pdfPath: '단계별조립도/07.그리핀봇-핀핑.pdf',
+    pdfPath: '단계별조립도/단품설명서_7.그리핀봇핀핑.pdf',
+    manualPages: 10,
     difficulty: 3,
     difficultyLabel: '★★★ 도전',
     assemblyStepsCount: 32,
@@ -1103,7 +1110,8 @@ const models = [
     demoVideos: [
       { title: '장수풍댕이봇 댕댕 · 실제 작동 영상', src: '단계별조립도/사진_영상/08.장수풍댕이봇_댕댕_작동영상.mp4' }
     ],
-    pdfPath: '단계별조립도/08.장수풍댕이봇_댕댕.pdf',
+    pdfPath: '단계별조립도/단품설명서_8.장수풍댕이봇댕댕.pdf',
+    manualPages: 10,
     difficulty: 3,
     difficultyLabel: '★★★ 최고난도',
     assemblyStepsCount: 33,
