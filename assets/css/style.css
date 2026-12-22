@@ -1032,6 +1032,71 @@ button {
 /* ==========================================================================
    Product & Curriculum Image Boards
    ========================================================================== */
+/* Uniform Stage Lineup Grid (Products Page) */
+.lineup-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.lineup-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lineup-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.lineup-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--slate-100);
+}
+
+.lineup-card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--navy-900);
+  margin: 0;
+}
+
+.lineup-card-media {
+  padding: 14px;
+  background: var(--slate-50);
+  aspect-ratio: 1200 / 1330;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lineup-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  cursor: zoom-in;
+}
+
+@media (max-width: 768px) {
+  .lineup-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .board-card {
   background: var(--white);
   border: 1px solid var(--slate-200);
