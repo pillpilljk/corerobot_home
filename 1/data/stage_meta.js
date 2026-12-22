@@ -270,12 +270,15 @@ window.buildLesson = function(stageKey, idx, r) {
 
   const lessonKey = `${stageKey}_${id}`;
   const curatedVideos = (window.CORE_ROBOT_VIDEOS && window.CORE_ROBOT_VIDEOS[lessonKey]) || [];
+  const manualInfo = (window.CORE_ROBOT_MANUALS && window.CORE_ROBOT_MANUALS[lessonKey]) || null;
 
   return {
     stageKey,
     id,
+    lessonKey,
     img: r.img !== undefined ? r.img : (isCreative ? null : `assets/robots/${stageKey}_${id}.png`),
     charImg: isCreative ? 'assets/characters/CREATIVE.png' : `assets/characters/${stageKey}_${id}.png`,
+    manual: manualInfo,
     isCreative,
     emoji: r.e,
     name: r.n,

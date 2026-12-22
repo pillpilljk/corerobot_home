@@ -9,6 +9,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+  </script>
   <style>
     :root {
       --font-display: 'Jua', 'Noto Sans KR', sans-serif;
@@ -114,6 +120,10 @@
 
       <!-- Classroom & Teacher Tools -->
       <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="openAssemblyViewer()" class="bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs sm:text-sm font-black px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow-sm" title="가로 슬라이드 조립도 보기 & PDF 다운로드">
+          <i class="fa-solid fa-book-open"></i>
+          <span class="hidden md:inline">조립도</span>
+        </button>
         <button onclick="openQuickGuideModal()" class="bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-bold px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow-sm" title="단계별 배선·페어링·서보 퀵 가이드">
           <i class="fa-solid fa-screwdriver-wrench"></i>
           <span class="hidden xl:inline">배선·가이드</span>
@@ -317,6 +327,53 @@
     </div>
   </div>
 
+  <!-- ==================== HORIZONTAL SLIDE ASSEMBLY MANUAL VIEWER ==================== -->
+  <div id="assemblyViewerModal" class="fixed inset-0 bg-slate-950/92 backdrop-blur-sm z-[58] hidden flex-col" onclick="if(event.target===this) closeAssemblyViewer()">
+    <div class="w-full h-full flex flex-col max-w-[1600px] mx-auto p-2 sm:p-4 gap-2.5">
+      <!-- Top Bar -->
+      <div class="bg-slate-900 text-white rounded-2xl px-4 py-2.5 border border-slate-700 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="bg-teal-400 text-slate-950 text-xs font-black px-2.5 py-1 rounded-full shrink-0">📖 가로 슬라이드 조립도</span>
+          <h3 id="avTitle" class="font-cute text-lg sm:text-xl text-amber-300 truncate"></h3>
+          <span id="avPageBadge" class="bg-slate-800 text-slate-200 text-xs font-extrabold px-2.5 py-1 rounded-lg border border-slate-700 shrink-0"></span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <div class="inline-flex bg-slate-800 p-0.5 rounded-xl border border-slate-700">
+            <button id="avModeWideBtn" onclick="setAssemblyViewMode('wide')" class="px-2.5 py-1 rounded-lg text-xs font-black transition">📐 가로 1쪽 크게(반쪽 분할)</button>
+            <button id="avModeSpreadBtn" onclick="setAssemblyViewMode('spread')" class="px-2.5 py-1 rounded-lg text-xs font-black transition">📖 원본 2쪽 펼침</button>
+          </div>
+          <a id="avPdfDownloadLink" href="#" download class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow-sm">
+            <i class="fa-solid fa-download"></i><span>조립도 PDF 다운</span>
+          </a>
+          <a id="avPdfOpenLink" href="#" target="_blank" rel="noopener noreferrer" title="새 창에서 원본 PDF 열기" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg transition flex items-center gap-1">
+            <i class="fa-solid fa-file-pdf text-rose-400"></i><span class="hidden sm:inline">새 창</span>
+          </a>
+          <button onclick="closeAssemblyViewer()" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">
+            <i class="fa-solid fa-xmark mr-1"></i>닫기
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Horizontal Slide Stage -->
+      <div class="flex-1 min-h-0 flex items-center justify-center gap-2 sm:gap-3 relative">
+        <button id="avPrevBtn" onclick="avPrev()" class="w-11 h-16 sm:w-14 sm:h-24 rounded-2xl bg-slate-800/90 hover:bg-amber-400 hover:text-slate-950 disabled:opacity-25 text-white text-xl sm:text-2xl flex items-center justify-center shadow-lg transition shrink-0">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <div id="avStage" class="flex-1 h-full min-w-0 bg-slate-900/70 rounded-2xl border border-slate-800 p-2 sm:p-3 flex items-center justify-center gap-3 overflow-hidden relative">
+          <!-- High-DPI PDF.js canvas rendered here -->
+        </div>
+
+        <button id="avNextBtn" onclick="avNext()" class="w-11 h-16 sm:w-14 sm:h-24 rounded-2xl bg-slate-800/90 hover:bg-amber-400 hover:text-slate-950 disabled:opacity-25 text-white text-xl sm:text-2xl flex items-center justify-center shadow-lg transition shrink-0">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- Bottom Page Jump Bar -->
+      <div id="avThumbs" class="bg-slate-900 border border-slate-700 rounded-2xl px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0"></div>
+    </div>
+  </div>
+
   <!-- ==================== YOUTUBE VIDEO PLAYER MODAL ==================== -->
   <div id="videoPlayerModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6">
     <div class="bg-slate-900 text-white rounded-3xl max-w-4xl w-full shadow-2xl overflow-hidden border border-slate-700 flex flex-col">
@@ -354,6 +411,7 @@
 
   <!-- ==================== CURRICULUM DATA SCRIPTS ==================== -->
   <script src="data/videos.js"></script>
+  <script src="data/manuals.js"></script>
   <script src="data/stage_meta.js"></script>
   <script src="data/lessons_A_AP.js"></script>
   <script src="data/lessons_B_BP.js"></script>
@@ -452,9 +510,10 @@
     function renderRobotVisual(m, st, sizeClass = 'h-56 sm:h-64') {
       if (m.img) {
         return `
-          <div class="relative bg-white rounded-3xl p-4 shadow-xl border-4 border-white/80 flex items-center justify-center">
+          <div onclick="openAssemblyViewer()" title="클릭해서 가로 슬라이드 조립도 보기" class="group cursor-pointer relative bg-white rounded-3xl p-4 shadow-xl border-4 border-white/80 hover:border-amber-300 transition flex items-center justify-center">
             <img src="${m.img}" alt="${m.name}" class="${sizeClass} w-auto object-contain float-slow"
               onerror="this.parentElement.innerHTML='<div class=\\'text-7xl py-10\\'>${m.emoji}</div>'" />
+            ${m.manual ? `<span class="absolute top-3 right-3 bg-teal-500 group-hover:bg-teal-400 text-slate-950 text-[11px] font-black px-2.5 py-1 rounded-full shadow flex items-center gap-1 transition"><i class="fa-solid fa-book-open"></i>조립도 보기</span>` : ''}
             <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl p-1.5 shadow-xl border-2 border-amber-400 flex items-center gap-1.5">
               <img src="${m.charImg}" alt="${m.shortName} 캐릭터" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-contain"
                 onerror="this.style.display='none'" />
@@ -809,12 +868,22 @@
                   <h2 class="font-cute text-2xl sm:text-3xl text-slate-900 mt-1">${m.emoji} ${m.name} 40분 조립하기!</h2>
                 </div>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${m.manual ? `
+                  <button onclick="openAssemblyViewer()" class="bg-teal-500 hover:bg-teal-400 active:scale-95 text-slate-950 text-xs sm:text-sm font-black px-3.5 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-md">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>조립도 보기 (슬라이드)</span>
+                  </button>
+                  <a href="${m.manual.pdf}" download="코어로봇_${st.short.replace(/\s+/g,'_')}_${m.id}_${m.shortName}_조립도.pdf" class="bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span>PDF 다운</span>
+                  </a>
+                ` : ''}
                 <button onclick="toggleSlideDebug()" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-sm">
                   <i class="fa-solid fa-wrench"></i>
                   <span>${showSlideDebug ? '체크리스트 보기' : '디버깅 FAQ'}</span>
                 </button>
-                <span class="bg-amber-400 text-slate-900 text-xs font-black px-3.5 py-1.5 rounded-full shadow-sm">⏱️ 20~60분 (40분)</span>
+                <span class="bg-amber-400 text-slate-900 text-xs font-black px-3 py-1.5 rounded-full shadow-sm">⏱️ 20~60분 (40분)</span>
               </div>
             </div>
 
@@ -1931,6 +2000,224 @@
     }
 
     /* =========================================================================
+       10.4 HORIZONTAL SLIDE ASSEMBLY MANUAL VIEWER (PDF.js HALF-PAGE + SPREAD)
+    ========================================================================= */
+    let avMode = 'wide'; // 'wide' (half-page big) | 'spread' (2 full pages)
+    let avSlideIdx = 0;
+    const pdfDocCache = {};
+    let avRenderToken = 0;
+
+    function openAssemblyViewer(startIdx = null) {
+      const m = getCurrentLesson();
+      if (!m.manual) {
+        showToast('이 차시에는 등록된 조립도 PDF가 없습니다. (자유 창작 차시)');
+        return;
+      }
+      avMode = 'wide';
+      // Start at "부품준비" (index 2) if available so teachers jump straight into assembly, else 0
+      if (startIdx !== null) {
+        avSlideIdx = startIdx;
+      } else {
+        const partsIdx = m.manual.slides.findIndex(s => s.label.includes('부품준비'));
+        avSlideIdx = partsIdx >= 0 ? partsIdx : 0;
+      }
+      const modal = document.getElementById('assemblyViewerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderAssemblyViewer();
+    }
+
+    function closeAssemblyViewer() {
+      const modal = document.getElementById('assemblyViewerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function setAssemblyViewMode(mode) {
+      avMode = mode;
+      avSlideIdx = 0;
+      renderAssemblyViewer();
+    }
+
+    function avPrev() {
+      const step = avMode === 'spread' ? 2 : 1;
+      if (avSlideIdx - step >= 0) {
+        avSlideIdx -= step;
+        renderAssemblyViewer();
+      }
+    }
+
+    function avNext() {
+      const m = getCurrentLesson();
+      if (!m.manual) return;
+      if (avMode === 'wide') {
+        if (avSlideIdx + 1 < m.manual.slides.length) {
+          avSlideIdx++;
+          renderAssemblyViewer();
+        }
+      } else {
+        if (avSlideIdx + 2 < m.manual.pages) {
+          avSlideIdx += 2;
+          renderAssemblyViewer();
+        }
+      }
+    }
+
+    function avJump(idx) {
+      avSlideIdx = avMode === 'spread' ? idx - (idx % 2) : idx;
+      renderAssemblyViewer();
+    }
+
+    async function getLoadedPdf(pdfUrl) {
+      if (pdfDocCache[pdfUrl]) return pdfDocCache[pdfUrl];
+      const loadingTask = window.pdfjsLib.getDocument(pdfUrl);
+      const pdfDoc = await loadingTask.promise;
+      pdfDocCache[pdfUrl] = pdfDoc;
+      return pdfDoc;
+    }
+
+    async function renderPdfPageToCanvas(pdfDoc, pageNum, cropMode, targetContainer) {
+      const page = await pdfDoc.getPage(pageNum);
+      const baseVp = page.getViewport({ scale: 1.0 });
+      // Render at high resolution (scale 2.2) for razor-sharp classroom projection
+      const renderScale = 2.2;
+      const vp = page.getViewport({ scale: renderScale });
+
+      const offCanvas = document.createElement('canvas');
+      offCanvas.width = Math.floor(vp.width);
+      offCanvas.height = Math.floor(vp.height);
+      const offCtx = offCanvas.getContext('2d');
+      await page.render({ canvasContext: offCtx, viewport: vp }).promise;
+
+      let finalCanvas = offCanvas;
+      if (cropMode === 'top' || cropMode === 'bottom') {
+        // Slice page into Top Half (0.045~0.535) or Bottom Half (0.485~0.965) with slight overlap
+        const yStartFrac = cropMode === 'top' ? 0.045 : 0.485;
+        const yEndFrac = cropMode === 'top' ? 0.535 : 0.965;
+        const sy = Math.floor(offCanvas.height * yStartFrac);
+        const sh = Math.floor(offCanvas.height * (yEndFrac - yStartFrac));
+        const cropCanvas = document.createElement('canvas');
+        cropCanvas.width = offCanvas.width;
+        cropCanvas.height = sh;
+        const cropCtx = cropCanvas.getContext('2d');
+        cropCtx.fillStyle = '#ffffff';
+        cropCtx.fillRect(0, 0, cropCanvas.width, cropCanvas.height);
+        cropCtx.drawImage(offCanvas, 0, sy, offCanvas.width, sh, 0, 0, cropCanvas.width, sh);
+        finalCanvas = cropCanvas;
+      }
+
+      finalCanvas.className = 'max-h-full max-w-full object-contain rounded-2xl shadow-2xl bg-white';
+      finalCanvas.style.width = 'auto';
+      finalCanvas.style.height = 'auto';
+      targetContainer.appendChild(finalCanvas);
+    }
+
+    async function renderAssemblyViewer() {
+      const st = getCurrentStage();
+      const m = getCurrentLesson();
+      if (!m.manual) return;
+
+      const token = ++avRenderToken;
+      const isWide = avMode === 'wide';
+
+      document.getElementById('avTitle').textContent = `${m.emoji} ${st.short} ${m.id}. ${m.name}`;
+      const dlLink = document.getElementById('avPdfDownloadLink');
+      dlLink.href = m.manual.pdf;
+      dlLink.download = `코어로봇_${st.short.replace(/\s+/g,'_')}_${m.id}_${m.shortName}_조립도.pdf`;
+      document.getElementById('avPdfOpenLink').href = m.manual.pdf;
+
+      document.getElementById('avModeWideBtn').className = `px-2.5 py-1 rounded-lg text-xs font-black transition ${isWide ? 'bg-teal-400 text-slate-950' : 'text-slate-300 hover:text-white'}`;
+      document.getElementById('avModeSpreadBtn').className = `px-2.5 py-1 rounded-lg text-xs font-black transition ${!isWide ? 'bg-teal-400 text-slate-950' : 'text-slate-300 hover:text-white'}`;
+
+      const stage = document.getElementById('avStage');
+      const thumbs = document.getElementById('avThumbs');
+
+      if (isWide) {
+        const list = m.manual.slides;
+        if (avSlideIdx >= list.length) avSlideIdx = 0;
+        const cur = list[avSlideIdx];
+        document.getElementById('avPageBadge').textContent = `${cur.label} (${avSlideIdx + 1} / ${list.length})`;
+        document.getElementById('avPrevBtn').disabled = avSlideIdx <= 0;
+        document.getElementById('avNextBtn').disabled = avSlideIdx >= list.length - 1;
+
+        thumbs.innerHTML = list.map((item, idx) => `
+          <button onclick="avJump(${idx})" class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold transition ${
+            idx === avSlideIdx ? 'bg-amber-400 text-slate-950 shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+          }">${item.label}</button>
+        `).join('');
+        // Auto-scroll active thumb into view
+        const activeBtn = thumbs.children[avSlideIdx];
+        if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      } else {
+        const total = m.manual.pages;
+        if (avSlideIdx >= total) avSlideIdx = 0;
+        const p1 = avSlideIdx + 1;
+        const p2 = (avSlideIdx + 1 < total) ? avSlideIdx + 2 : null;
+        document.getElementById('avPageBadge').textContent = p2 ? `${p1}~${p2}쪽 / 총 ${total}쪽` : `${p1}쪽 / 총 ${total}쪽`;
+        document.getElementById('avPrevBtn').disabled = avSlideIdx <= 0;
+        document.getElementById('avNextBtn').disabled = (avSlideIdx + 2 >= total);
+
+        const pills = [];
+        for (let p = 0; p < total; p += 2) {
+          const label = (p + 1 < total) ? `${p + 1}~${p + 2}쪽` : `${p + 1}쪽`;
+          pills.push(`
+            <button onclick="avJump(${p})" class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold transition ${
+              p === avSlideIdx ? 'bg-amber-400 text-slate-950 shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+            }">${label}</button>
+          `);
+        }
+        thumbs.innerHTML = pills.join('');
+      }
+
+      stage.innerHTML = `
+        <div class="flex flex-col items-center justify-center text-slate-300 gap-2">
+          <i class="fa-solid fa-spinner fa-spin text-3xl text-teal-400"></i>
+          <span class="text-xs font-bold">조립도 고화질 페이지를 불러오는 중...</span>
+        </div>
+      `;
+
+      try {
+        if (!window.pdfjsLib) throw new Error('PDF.js not loaded');
+        const pdfDoc = await getLoadedPdf(m.manual.pdf);
+        if (token !== avRenderToken) return;
+
+        stage.innerHTML = '';
+        if (isWide) {
+          const cur = m.manual.slides[avSlideIdx];
+          const wrap = document.createElement('div');
+          wrap.className = 'h-full w-full flex items-center justify-center p-1';
+          stage.appendChild(wrap);
+          await renderPdfPageToCanvas(pdfDoc, cur.p, cur.crop, wrap);
+        } else {
+          const p1 = avSlideIdx + 1;
+          const p2 = (avSlideIdx + 1 < m.manual.pages) ? avSlideIdx + 2 : null;
+          const wrap1 = document.createElement('div');
+          wrap1.className = 'h-full flex-1 flex items-center justify-end min-w-0';
+          stage.appendChild(wrap1);
+          await renderPdfPageToCanvas(pdfDoc, p1, 'full', wrap1);
+          if (token !== avRenderToken) return;
+          if (p2) {
+            const wrap2 = document.createElement('div');
+            wrap2.className = 'h-full flex-1 flex items-center justify-start min-w-0';
+            stage.appendChild(wrap2);
+            await renderPdfPageToCanvas(pdfDoc, p2, 'full', wrap2);
+          }
+        }
+      } catch (err) {
+        if (token !== avRenderToken) return;
+        stage.innerHTML = `
+          <div class="text-center text-slate-200 space-y-3 p-6">
+            <p class="font-cute text-xl text-amber-300">브라우저 보안 정책(로컬 파일 직접 열기)으로 슬라이드 미리보기가 제한될 수 있습니다.</p>
+            <p class="text-sm text-slate-400">웹 주소(corerobot.co.kr/1)에서 열거나, 아래 버튼으로 원본 PDF를 바로 열어 보세요!</p>
+            <a href="${m.manual.pdf}" target="_blank" class="inline-flex items-center gap-2 bg-amber-400 text-slate-950 font-black px-5 py-2.5 rounded-xl">
+              <i class="fa-solid fa-file-pdf"></i><span>원본 PDF 바로 열기</span>
+            </a>
+          </div>
+        `;
+      }
+    }
+
+    /* =========================================================================
        10.5 YOUTUBE EMBEDDED PLAYER MODAL
     ========================================================================= */
     function openVideoPlayerModal(videoIdx) {
@@ -2125,6 +2412,13 @@
     function bindEvents() {
       document.addEventListener('keydown', (e) => {
         if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+        const avOpen = !document.getElementById('assemblyViewerModal').classList.contains('hidden');
+        if (avOpen) {
+          if (e.key === 'Escape') closeAssemblyViewer();
+          else if (e.key === 'ArrowRight' || e.key === 'PageDown') avNext();
+          else if (e.key === 'ArrowLeft' || e.key === 'PageUp') avPrev();
+          return;
+        }
         const modals = ['curriculumModal', 'catalogModal', 'quickGuideModal', 'annualPlanModal', 'videoPlayerModal'];
         const anyOpen = modals.some((id) => !document.getElementById(id).classList.contains('hidden'));
         if (e.key === 'Escape') {
