@@ -776,6 +776,8 @@
       if (pptxOpen) openPptxModal();
       const galOpen = !document.getElementById('galleryModal').classList.contains('hidden');
       if (galOpen) openGalleryModal();
+      const avOpen = !document.getElementById('assemblyViewerModal').classList.contains('hidden');
+      if (avOpen) renderAssemblyViewer();
       showToast(`${I18N_UI[langKey].flag} ${I18N_UI[langKey].langName}`);
     }
 
@@ -2098,9 +2100,10 @@
         document.getElementById('avPrevBtn').disabled = avPageIdx <= 0;
         document.getElementById('avNextBtn').disabled = avPageIdx >= total - 1;
 
+        const wideSrc = (currentLang === 'ko') ? cur.src : cur.src.replace('images/manuals_wide/', `images/manuals_wide_${currentLang}/`);
         stage.innerHTML = `
           <div class="h-full w-full flex items-center justify-center p-1">
-            <img src="${cur.src}" alt="${translateManualLabel(cur.label)}" class="max-h-full max-w-full object-contain rounded-2xl shadow-2xl bg-white" />
+            <img src="${wideSrc}" onerror="this.onerror=null;this.src='${cur.src}';" alt="${translateManualLabel(cur.label)}" class="max-h-full max-w-full object-contain rounded-2xl shadow-2xl bg-white" />
           </div>
         `;
 
@@ -2119,19 +2122,20 @@
         document.getElementById('avNextBtn').disabled = (avPageIdx + 2 >= total);
 
         const pad = (n) => String(n).padStart(2, '0');
+        const mDir = (currentLang === 'ko') ? 'images/manuals' : `images/manuals_${currentLang}`;
         if (p2) {
           stage.innerHTML = `
             <div class="h-full flex-1 flex items-center justify-end min-w-0">
-              <img src="images/manuals/${m.id}/p${pad(p1)}.jpg" alt="${p1}쪽" class="max-h-full max-w-full object-contain rounded-xl shadow-2xl bg-white" />
+              <img src="${mDir}/${m.id}/p${pad(p1)}.jpg" onerror="this.onerror=null;this.src='images/manuals/${m.id}/p${pad(p1)}.jpg';" alt="${p1}${t('pageUnit')}" class="max-h-full max-w-full object-contain rounded-xl shadow-2xl bg-white" />
             </div>
             <div class="h-full flex-1 flex items-center justify-start min-w-0">
-              <img src="images/manuals/${m.id}/p${pad(p2)}.jpg" alt="${p2}쪽" class="max-h-full max-w-full object-contain rounded-xl shadow-2xl bg-white" />
+              <img src="${mDir}/${m.id}/p${pad(p2)}.jpg" onerror="this.onerror=null;this.src='images/manuals/${m.id}/p${pad(p2)}.jpg';" alt="${p2}${t('pageUnit')}" class="max-h-full max-w-full object-contain rounded-xl shadow-2xl bg-white" />
             </div>
           `;
         } else {
           stage.innerHTML = `
             <div class="h-full w-full flex items-center justify-center">
-              <img src="images/manuals/${m.id}/p${pad(p1)}.jpg" alt="${p1}쪽" class="max-h-full max-w-full object-contain rounded-xl shadow-2xl bg-white" />
+              <img src="${mDir}/${m.id}/p${pad(p1)}.jpg" onerror="this.onerror=null;this.src='images/manuals/${m.id}/p${pad(p1)}.jpg';" alt="${p1}${t('pageUnit')}" class="max-h-full max-w-full object-contain rounded-xl shadow-2xl bg-white" />
             </div>
           `;
         }
