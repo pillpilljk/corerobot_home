@@ -268,20 +268,20 @@
     <div class="max-w-6xl mx-auto bg-slate-900 text-slate-100 rounded-t-3xl shadow-2xl border-t-4 border-amber-400 p-4 sm:p-6">
       <div class="flex items-center justify-between gap-3 mb-3 pb-2 border-b border-slate-700">
         <div class="flex items-center gap-2.5">
-          <span class="bg-amber-400 text-slate-900 text-xs font-black px-2.5 py-1 rounded-full">강사용 대본 & 지도 팁</span>
+          <span id="uiDrawerBadge" class="bg-amber-400 text-slate-900 text-xs font-black px-2.5 py-1 rounded-full">강사용 대본 & 지도 팁</span>
           <h3 id="drawerSlideTitle" class="font-cute text-lg sm:text-xl text-amber-300"></h3>
         </div>
         <button onclick="toggleScriptDrawer()" class="text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg px-3 py-1.5 text-xs font-bold transition">
-          <i class="fa-solid fa-chevron-down mr-1"></i>닫기
+          <i class="fa-solid fa-chevron-down mr-1"></i><span id="uiDrawerClose">닫기</span>
         </button>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-h-56 overflow-y-auto pr-1">
         <div class="md:col-span-2 bg-slate-800/80 rounded-xl p-3.5 border border-slate-700">
-          <p class="text-xs font-bold text-amber-400 mb-1.5"><i class="fa-solid fa-comment-dots mr-1"></i>선생님 말하기 대본 (초등 저학년 눈높이)</p>
+          <p class="text-xs font-bold text-amber-400 mb-1.5"><i class="fa-solid fa-comment-dots mr-1"></i><span id="uiDrawerScriptLabel">선생님 말하기 대본</span></p>
           <p id="drawerScriptText" class="text-sm sm:text-base leading-relaxed text-slate-100 whitespace-pre-line"></p>
         </div>
         <div class="bg-slate-800/80 rounded-xl p-3.5 border border-slate-700">
-          <p class="text-xs font-bold text-emerald-400 mb-1.5"><i class="fa-solid fa-lightbulb mr-1"></i>수업 운영 & 시간 팁</p>
+          <p class="text-xs font-bold text-emerald-400 mb-1.5"><i class="fa-solid fa-lightbulb mr-1"></i><span id="uiDrawerTipLabel">수업 운영 & 시간 팁</span></p>
           <p id="drawerTipText" class="text-sm leading-relaxed text-slate-300 whitespace-pre-line"></p>
         </div>
       </div>
@@ -294,7 +294,7 @@
       <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
         <div>
           <span class="text-xs font-bold text-sky-400 uppercase tracking-wider">Core Robot Technic 8 in 1 Collection</span>
-          <h2 class="font-cute text-2xl mt-0.5">🤖 코어로봇테크닉 8종 완성 모형 도감</h2>
+          <h2 id="uiGalleryTitle" class="font-cute text-2xl mt-0.5">🤖 코어로봇테크닉 8종 완성 모형 도감</h2>
         </div>
         <button onclick="closeGalleryModal()" class="bg-slate-800 hover:bg-slate-700 text-white w-9 h-9 rounded-full flex items-center justify-center transition">
           <i class="fa-solid fa-xmark"></i>
@@ -302,8 +302,8 @@
       </div>
       <div id="galleryModalBody" class="p-5 sm:p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-slate-50"></div>
       <div class="bg-white border-t border-slate-200 px-6 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 font-medium">
-        <span>💡 카드를 클릭하면 해당 로봇 수업으로 바로 이동하며, 돋보기 버튼으로 완성 모형을 크게 볼 수 있어요. (향후 실사 사진 추가 가능)</span>
-        <button onclick="closeGalleryModal()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition">닫기</button>
+        <span id="uiGalleryNote">💡 카드를 클릭하면 해당 로봇 수업으로 바로 이동하며, 돋보기 버튼으로 완성 모형을 크게 볼 수 있어요.</span>
+        <button id="uiGalleryClose" onclick="closeGalleryModal()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition">닫기</button>
       </div>
     </div>
   </div>
@@ -329,13 +329,13 @@
         <div class="flex flex-wrap items-center gap-2">
           <button onclick="closePhotoModal(); openAssemblyViewer(activePhotoModalModelIdx, 0);" class="bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-black px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
             <i class="fa-solid fa-book-open"></i>
-            <span>${t("btnManualSlides")}</span>
+            <span id="uiPhotoManualSlides">가로 슬라이드 조립도</span>
           </button>
           <a id="photoModalPdfLink" href="#" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-400 text-slate-900 text-xs sm:text-sm font-black px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
             <i class="fa-solid fa-file-pdf"></i>
-            <span>${t("btnOrigPdf")}</span>
+            <span id="uiPhotoOrigPdf">원본 PDF</span>
           </a>
-          <button onclick="closePhotoModal()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition">닫기</button>
+          <button id="uiPhotoClose" onclick="closePhotoModal()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition">닫기</button>
         </div>
       </div>
     </div>
@@ -355,25 +355,25 @@
       </div>
       <div id="modalPlanBody" class="p-5 sm:p-6 overflow-y-auto space-y-5"></div>
       <div class="bg-slate-50 border-t border-slate-200 px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs text-slate-500 font-medium">💡 초급·중급·고급 단계를 전환하면 학습목표·루브릭·알림장이 자동 맞춤 변경됩니다.</span>
+        <span id="uiPlanNote" class="text-xs text-slate-500 font-medium">💡 초급·중급·고급 단계를 전환하면 학습목표·루브릭·알림장이 자동 맞춤 변경됩니다.</span>
         <div class="flex flex-wrap items-center gap-2">
           <button onclick="closeCurriculumModal(); openPptxModal();" class="bg-orange-600 hover:bg-orange-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
             <i class="fa-solid fa-file-powerpoint"></i>
-            <span>PPTX 다운로드</span>
+            <span id="uiPlanPptx">PPTX 다운로드</span>
           </button>
           <button onclick="copyParentNotice()" class="bg-amber-500 hover:bg-amber-400 text-slate-900 text-xs sm:text-sm font-black px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
             <i class="fa-solid fa-copy"></i>
-            <span>학부모 알림장 복사</span>
+            <span id="uiPlanCopy">학부모 알림장 복사</span>
           </button>
           <button onclick="printLessonPlan()" class="bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
             <i class="fa-solid fa-print"></i>
-            <span>A4 인쇄/PDF</span>
+            <span id="uiPlanPrint">A4 인쇄/PDF</span>
           </button>
           <button onclick="downloadLessonSummary()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
             <i class="fa-solid fa-download"></i>
-            <span>교안(.txt) 저장</span>
+            <span id="uiPlanTxt">교안(.txt) 저장</span>
           </button>
-          <button onclick="closeCurriculumModal()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition">닫기</button>
+          <button id="uiPlanClose" onclick="closeCurriculumModal()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition">닫기</button>
         </div>
       </div>
     </div>
@@ -387,7 +387,7 @@
         <div class="flex items-center gap-2 shrink-0">
           <a id="videoModalExternal" href="#" target="_blank" rel="noopener noreferrer" class="bg-red-600 hover:bg-red-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5">
             <i class="fa-brands fa-youtube"></i>
-            <span>유튜브에서 열기</span>
+            <span id="uiVideoOpenYt">유튜브에서 열기</span>
           </a>
           <button onclick="closeVideoModal()" class="bg-slate-800 hover:bg-slate-700 text-white w-8 h-8 rounded-full flex items-center justify-center">
             <i class="fa-solid fa-xmark"></i>
@@ -398,7 +398,7 @@
         <iframe id="videoIframe" class="w-full h-full" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
       <div class="px-5 py-3 bg-slate-950 text-xs text-slate-400 flex flex-wrap items-center justify-between gap-2">
-        <span>※ 일부 교육 채널은 외부 재생 제한으로 검게 보일 수 있습니다. 그럴 땐 우측 상단 <strong class="text-red-400">[유튜브에서 열기]</strong> 버튼을 눌러 바로 시청하세요!</span>
+        <span id="uiVideoNote">※ 일부 교육 채널은 외부 재생 제한으로 검게 보일 수 있습니다. 그럴 땐 우측 상단 [유튜브에서 열기] 버튼을 눌러 바로 시청하세요!</span>
       </div>
     </div>
   </div>
@@ -408,7 +408,7 @@
     <div class="bg-slate-900 rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-slate-700">
       <div class="px-5 py-3.5 flex items-center justify-between border-b border-slate-800 gap-3">
         <div class="flex items-center gap-2 min-w-0">
-          <span class="bg-emerald-500 text-slate-950 text-xs font-black px-2.5 py-1 rounded-full shrink-0">실제 작동 영상</span>
+          <span id="uiDemoBadge" class="bg-emerald-500 text-slate-950 text-xs font-black px-2.5 py-1 rounded-full shrink-0">실제 작동 영상</span>
           <h3 id="demoVideoTitle" class="font-cute text-lg sm:text-xl text-white truncate"></h3>
         </div>
         <button onclick="closeDemoVideoModal()" class="bg-slate-800 hover:bg-slate-700 text-white w-8 h-8 rounded-full flex items-center justify-center shrink-0">
@@ -428,7 +428,7 @@
       <!-- Top Bar -->
       <div class="bg-slate-900 text-white rounded-2xl px-4 py-2.5 border border-slate-700 flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div class="flex items-center gap-2.5 min-w-0">
-          <span class="bg-teal-500 text-slate-950 text-xs font-black px-2.5 py-1 rounded-full shrink-0">📖 가로 슬라이드 조립도</span>
+          <span id="uiAvBadge" class="bg-teal-500 text-slate-950 text-xs font-black px-2.5 py-1 rounded-full shrink-0">📖 가로 슬라이드 조립도</span>
           <h3 id="avTitle" class="font-cute text-lg sm:text-xl text-amber-300 truncate"></h3>
           <span id="avPageBadge" class="bg-slate-800 text-slate-200 text-xs font-extrabold px-2.5 py-1 rounded-lg border border-slate-700 shrink-0"></span>
         </div>
@@ -438,10 +438,10 @@
             <button id="avModeSpreadBtn" onclick="setAssemblyViewMode('spread')" class="px-2.5 py-1 rounded-lg text-xs font-black transition">📖 원본 2쪽 펼침</button>
           </div>
           <a id="avPdfLink" href="#" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black px-3 py-1.5 rounded-lg transition flex items-center gap-1">
-            <i class="fa-solid fa-file-pdf"></i><span>${t("btnOrigPdf")}</span>
+            <i class="fa-solid fa-file-pdf"></i><span id="uiAvOrigPdf">원본 PDF</span>
           </a>
           <button onclick="closeAssemblyViewer()" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">
-            <i class="fa-solid fa-xmark mr-1"></i>닫기
+            <i class="fa-solid fa-xmark mr-1"></i><span id="uiAvClose">닫기</span>
           </button>
         </div>
       </div>
@@ -472,7 +472,7 @@
       <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
         <div>
           <span class="text-xs font-bold text-orange-400 uppercase tracking-wider">PowerPoint (.pptx) Export</span>
-          <h2 class="font-cute text-2xl mt-0.5">📊 파워포인트(.pptx) 교안 · 지도안 · 계획서 다운로드</h2>
+          <h2 id="uiPptxTitle" class="font-cute text-2xl mt-0.5">📊 파워포인트(.pptx) 교안 · 지도안 · 계획서 다운로드</h2>
         </div>
         <button onclick="closePptxModal()" class="bg-slate-800 hover:bg-slate-700 text-white w-9 h-9 rounded-full flex items-center justify-center transition">
           <i class="fa-solid fa-xmark"></i>
@@ -480,8 +480,8 @@
       </div>
       <div id="pptxModalBody" class="p-5 sm:p-6 space-y-4 bg-slate-50"></div>
       <div class="bg-white border-t border-slate-200 px-6 py-3 flex items-center justify-between text-xs text-slate-500 font-medium">
-        <span>💡 생성된 PPTX 파일에는 실사 사진·유튜브 링크·강사 대본(발표자 노트)이 모두 포함되며, PowerPoint에서 자유롭게 수정 가능합니다.</span>
-        <button onclick="closePptxModal()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition shrink-0 ml-2">닫기</button>
+        <span id="uiPptxNote">💡 생성된 PPTX 파일에는 실사 사진·유튜브 링크·강사 대본(발표자 노트)이 모두 포함되며, PowerPoint에서 자유롭게 수정 가능합니다.</span>
+        <button id="uiPptxClose" onclick="closePptxModal()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition shrink-0 ml-2">닫기</button>
       </div>
     </div>
   </div>
@@ -627,8 +627,8 @@
     }
 
     function getActivePhotoLabel(m) {
-      if (photoMode === 'real' && m.realPhoto) return '📷 완성 실사 사진';
-      return '🧩 3D 완성 모형';
+      if (photoMode === 'real' && m.realPhoto) return t('photoRealBadge');
+      return t('photo3dBadge');
     }
 
     function renderModelPhotoBox(m, options = {}) {
@@ -650,7 +650,7 @@
                 <button onclick="setPhotoMode('real')" class="px-2.5 py-0.5 rounded-full text-[11px] font-black transition ${isReal ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800'}">${t("btnRealPhoto")}</button>
                 <button onclick="setPhotoMode('3d')" class="px-2.5 py-0.5 rounded-full text-[11px] font-black transition ${!isReal ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800'}">${t("btn3dModel")}</button>
               </div>
-            ` : `<span class="text-[11px] font-black text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">🧩 3D 모형</span>`}
+            ` : `<span class="text-[11px] font-black text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">${t("badge3dShort")}</span>`}
             <div class="flex items-center gap-1.5">
               ${hasDemo ? `
                 <button onclick="event.stopPropagation(); openDemoVideoModal(${modelIdx}, 0);" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[11px] font-black px-2.5 py-0.5 rounded-full transition flex items-center gap-1">
@@ -698,6 +698,44 @@
       setTxt('uiFsExit', t('btnExitFs'));
       const fsLang = document.getElementById('fsLangSelect');
       if (fsLang) fsLang.value = currentLang;
+      setTxt('uiDrawerBadge', t('drawerBadge'));
+      setTxt('uiDrawerClose', t('btnClose'));
+      setTxt('uiDrawerScriptLabel', t('drawerScriptLabel'));
+      setTxt('uiDrawerTipLabel', t('drawerTipLabel'));
+      setTxt('uiGalleryTitle', t('galleryTitle'));
+      setTxt('uiGalleryNote', t('galleryNote'));
+      setTxt('uiGalleryClose', t('btnClose'));
+      setTxt('uiPhotoClose', t('btnClose'));
+      setTxt('uiPhotoManualSlides', t('btnManualSlides'));
+      setTxt('uiPhotoOrigPdf', t('btnOrigPdf'));
+      setTxt('uiAvOrigPdf', t('btnOrigPdf'));
+      setTxt('uiPlanNote', t('planNote'));
+      setTxt('uiPlanPptx', t('btnPptxDownload'));
+      setTxt('uiPlanCopy', t('btnCopyNotice'));
+      setTxt('uiPlanPrint', t('btnPrintPlan'));
+      setTxt('uiPlanTxt', t('btnSaveTxt'));
+      setTxt('uiPlanClose', t('btnClose'));
+      setTxt('uiVideoOpenYt', t('btnOpenYoutube'));
+      setTxt('uiVideoNote', t('videoNote'));
+      setTxt('uiDemoBadge', t('btnDemoVideoFull'));
+      setTxt('uiAvBadge', t('avBadge'));
+      setTxt('avModeWideBtn', t('btnWideMode'));
+      setTxt('avModeSpreadBtn', t('btnSpreadMode'));
+      setTxt('uiAvClose', t('btnClose'));
+      setTxt('uiPptxTitle', t('pptxModalTitle'));
+      setTxt('uiPptxNote', t('pptxNote'));
+      setTxt('uiPptxClose', t('btnClose'));
+    }
+
+    function translateManualLabel(lbl) {
+      if (!lbl || currentLang === 'ko') return lbl;
+      let s = String(lbl);
+      s = s.replace(/부품\s*확인/g, t('manualParts'));
+      s = s.replace(/완성/g, t('manualComplete'));
+      s = s.replace(/단계/g, ' ' + t('manualStep'));
+      s = s.replace(/미로.*|다른\s*그림\s*찾기.*/g, t('manualActivity'));
+      s = s.replace(/쪽/g, t('pageUnit'));
+      return s;
     }
 
     function renderLangTabs() {
@@ -783,7 +821,7 @@
       const pptxOpen = !document.getElementById('pptxModal').classList.contains('hidden');
       if (pptxOpen) openPptxModal();
       const info = levelMeta[levelKey];
-      showToast(`${info.emoji} [${info.label}] ${info.grade} 과정으로 전환했습니다!`);
+      showToast(`${info.emoji} [${info.label}] ${info.grade} ${t('toastLevelSwitch')}`);
     }
 
     function renderModelTabs() {
@@ -882,14 +920,14 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="${lv.badgeClass} text-xs sm:text-sm font-black px-3.5 py-1.5 rounded-full shadow-sm">
-                  ${lv.emoji} ${lv.label} 과정 · ${lv.grade}
+                  ${lv.emoji} ${lv.label} · ${lv.grade}
                 </span>
                 <span class="bg-white/20 backdrop-blur-sm border border-white/30 text-white text-xs font-bold px-3 py-1.5 rounded-full">
-                  ${m.id}호 · ${m.difficultyLabel} · ${m.assemblyStepsCount}단계
+                  ${m.id}${t('modelNoSuffix')} · ${m.difficultyLabel} · ${m.assemblyStepsCount} ${t('s5StepUnit')}
                 </span>
               </div>
               <span class="bg-amber-400 text-slate-900 text-xs sm:text-sm font-black px-3.5 py-1.5 rounded-full">
-                ⏱️ Engage · 도입 0~5분
+                ⏱️ ${t('stages')[0].phase} · ${t('stages')[0].time}
               </span>
             </div>
 
@@ -921,12 +959,12 @@
             <div class="bg-slate-950/30 backdrop-blur-sm rounded-2xl p-3 sm:p-4 border border-white/15">
               <p class="text-xs font-bold text-amber-300 mb-2"><i class="fa-solid fa-map mr-1"></i>${t("s0Roadmap")}</p>
               <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 text-center">
-                <div class="bg-white/15 rounded-xl p-2"><p class="text-[11px] text-amber-200 font-bold">0~15분</p><p class="font-cute text-sm">${t("s0Map")[0]}</p></div>
-                <div class="bg-white/15 rounded-xl p-2"><p class="text-[11px] text-amber-200 font-bold">15~25분</p><p class="font-cute text-sm">${t("s0Map")[1]}</p></div>
-                <div class="bg-white/15 rounded-xl p-2"><p class="text-[11px] text-amber-200 font-bold">25~30분</p><p class="font-cute text-sm">${t("s0Map")[2]}</p></div>
-                <div class="bg-amber-400 text-slate-900 rounded-xl p-2 shadow"><p class="text-[11px] font-black">30~55분</p><p class="font-cute text-sm">${t("s0Map")[3]}</p></div>
-                <div class="bg-white/15 rounded-xl p-2"><p class="text-[11px] text-amber-200 font-bold">55~73분</p><p class="font-cute text-sm">${t("s0Map")[4]}</p></div>
-                <div class="bg-white/15 rounded-xl p-2"><p class="text-[11px] text-amber-200 font-bold">73~80분</p><p class="font-cute text-sm">${t("s0Map")[5]}</p></div>
+                <div class="bg-white/15 rounded-xl p-2"><p class="text-[11px] text-amber-200 font-bold">0~15${t("minUnit")}</p><p class="font-cute text-sm">${t("s0Map")[0]}</p></div>
+                <div class="bg-white/15 rounded-xl p-2"><p class="text-[11px] text-amber-200 font-bold">15~25${t("minUnit")}</p><p class="font-cute text-sm">${t("s0Map")[1]}</p></div>
+                <div class="bg-white/15 rounded-xl p-2"><p class="text-[11px] text-amber-200 font-bold">25~30${t("minUnit")}</p><p class="font-cute text-sm">${t("s0Map")[2]}</p></div>
+                <div class="bg-amber-400 text-slate-900 rounded-xl p-2 shadow"><p class="text-[11px] font-black">30~55${t("minUnit")}</p><p class="font-cute text-sm">${t("s0Map")[3]}</p></div>
+                <div class="bg-white/15 rounded-xl p-2"><p class="text-[11px] text-amber-200 font-bold">55~73${t("minUnit")}</p><p class="font-cute text-sm">${t("s0Map")[4]}</p></div>
+                <div class="bg-white/15 rounded-xl p-2"><p class="text-[11px] text-amber-200 font-bold">73~80${t("minUnit")}</p><p class="font-cute text-sm">${t("s0Map")[5]}</p></div>
               </div>
             </div>
           </div>
@@ -943,7 +981,7 @@
                 <h2 class="font-cute text-3xl sm:text-4xl text-slate-900 mt-2">${m.storyTitle}</h2>
                 <p class="text-sm sm:text-base text-slate-500 font-medium mt-0.5">${m.storySubtitle}</p>
               </div>
-              <span class="bg-sky-100 text-sky-800 text-xs font-black px-3 py-1.5 rounded-full">⏱️ 5~11분 (6분)</span>
+              <span class="bg-sky-100 text-sky-800 text-xs font-black px-3 py-1.5 rounded-full">⏱️ ${t('stages')[1].time}</span>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-4 flex-1">
@@ -984,7 +1022,7 @@
               </div>
               <div class="flex items-center gap-2">
                 <button onclick="revealAllSecrets()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">${t("btnRevealAllSecrets")}</button>
-                <span class="bg-sky-100 text-sky-800 text-xs font-black px-3 py-1.5 rounded-full">⏱️ 11~15분 (4분)</span>
+                <span class="bg-sky-100 text-sky-800 text-xs font-black px-3 py-1.5 rounded-full">⏱️ ${t('stages')[2].time}</span>
               </div>
             </div>
 
@@ -1036,7 +1074,7 @@
                 <span class="text-xs sm:text-sm font-extrabold text-red-600 bg-red-50 border border-red-200 px-3 py-1 rounded-full"><i class="fa-brands fa-youtube mr-1"></i>${t("s3Badge")}</span>
                 <h2 class="font-cute text-3xl sm:text-4xl text-slate-900 mt-2">${t("s3Heading")} — ${m.shortName}</h2>
               </div>
-              <span class="bg-red-100 text-red-700 text-xs font-black px-3 py-1.5 rounded-full">⏱️ 15~20분 (5분)</span>
+              <span class="bg-red-100 text-red-700 text-xs font-black px-3 py-1.5 rounded-full">⏱️ ${t('stages')[3].time}</span>
             </div>
 
             <!-- Watch Points Banner -->
@@ -1105,7 +1143,7 @@
                 <span class="text-xs sm:text-sm font-extrabold text-indigo-600 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full">${t("s4Badge")}</span>
                 <h2 class="font-cute text-3xl sm:text-4xl text-slate-900 mt-2">${m.principleTitle}</h2>
               </div>
-              <span class="bg-indigo-100 text-indigo-800 text-xs font-black px-3 py-1.5 rounded-full">⏱️ 20~25분 (5분)</span>
+              <span class="bg-indigo-100 text-indigo-800 text-xs font-black px-3 py-1.5 rounded-full">⏱️ ${t('stages')[4].time}</span>
             </div>
 
             <!-- 3-Step Flow -->
@@ -1190,7 +1228,7 @@
                 <a href="${m.pdfPath}" target="_blank" rel="noopener noreferrer" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
                   <i class="fa-solid fa-file-pdf text-amber-400"></i><span>${t("btnOrigPdf")}</span>
                 </a>
-                <span class="bg-teal-600 text-white text-xs font-black px-3 py-1.5 rounded-full">⏱️ 25~30분 (5분)</span>
+                <span class="bg-teal-600 text-white text-xs font-black px-3 py-1.5 rounded-full">⏱️ ${t('stages')[5].time}</span>
               </div>
             </div>
 
@@ -1254,7 +1292,7 @@
               <div>
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="text-xs sm:text-sm font-extrabold text-amber-800 bg-amber-100 border border-amber-300 px-3 py-1 rounded-full">${t("s6Badge")}</span>
-                  <span class="${lv.badgeClass} text-xs font-black px-2.5 py-1 rounded-full">${lv.emoji} ${lv.label} 미션</span>
+                  <span class="${lv.badgeClass} text-xs font-black px-2.5 py-1 rounded-full">${lv.emoji} ${lv.label} ${t('missionWord')}</span>
                 </div>
                 <h2 class="font-cute text-3xl sm:text-4xl text-slate-900 mt-1.5">${m.emoji} ${m.name} · ${t("s6HeadingSuffix")}</h2>
               </div>
@@ -1265,7 +1303,7 @@
                 <button onclick="openAssemblyViewer(${currentModelIdx}, 0)" class="bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow-sm">
                   <i class="fa-solid fa-book-open"></i><span>${t("btnOpenManual")}</span>
                 </button>
-                <span class="bg-amber-400 text-slate-900 text-xs font-black px-3.5 py-1.5 rounded-full shadow-sm">⏱️ 30~55분 (25분)</span>
+                <span class="bg-amber-400 text-slate-900 text-xs font-black px-3.5 py-1.5 rounded-full shadow-sm">⏱️ ${t('stages')[6].time}</span>
               </div>
             </div>
 
@@ -1303,10 +1341,10 @@
                       </button>
                     </div>
                     <div class="flex items-center justify-center gap-1.5 text-xs">
-                      <button onclick="resetAssemblyTimer(30)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-bold">30분</button>
-                      <button onclick="resetAssemblyTimer(25)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-bold">25분</button>
-                      <button onclick="resetAssemblyTimer(15)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-bold">15분</button>
-                      <button onclick="resetAssemblyTimer(5)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-bold">5분 마무리</button>
+                      <button onclick="resetAssemblyTimer(30)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-bold">30${t('btnMin')}</button>
+                      <button onclick="resetAssemblyTimer(25)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-bold">25${t('btnMin')}</button>
+                      <button onclick="resetAssemblyTimer(15)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-bold">15${t('btnMin')}</button>
+                      <button onclick="resetAssemblyTimer(5)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-bold">${t('btnMinWrap')}</button>
                     </div>
                   </div>
                 </div>
@@ -1396,7 +1434,7 @@
               <div class="flex items-center gap-2">
                 <span class="bg-white border border-emerald-200 text-emerald-700 text-xs font-black px-3 py-1.5 rounded-lg">${t("s7Checked")} ${revealedCount} / ${m.quizzes.length}</span>
                 <button onclick="revealAllQuizzes()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">${t("btnRevealAllQuiz")}</button>
-                <span class="bg-emerald-100 text-emerald-800 text-xs font-black px-3 py-1.5 rounded-full">⏱️ 55~60분 (5분)</span>
+                <span class="bg-emerald-100 text-emerald-800 text-xs font-black px-3 py-1.5 rounded-full">⏱️ ${t('stages')[7].time}</span>
               </div>
             </div>
 
@@ -1454,7 +1492,7 @@
                 <h2 class="font-cute text-3xl sm:text-4xl text-slate-900 mt-1.5">${m.gameTitle}</h2>
                 <p class="text-sm sm:text-base text-slate-600 font-medium">${m.gameSubtitle}</p>
               </div>
-              <span class="bg-purple-600 text-white text-xs font-black px-3.5 py-1.5 rounded-full shadow-sm">⏱️ 60~73분 (13분)</span>
+              <span class="bg-purple-600 text-white text-xs font-black px-3.5 py-1.5 rounded-full shadow-sm">⏱️ ${t('stages')[8].time}</span>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-4 flex-1 items-stretch">
@@ -1509,9 +1547,9 @@
                     <button onclick="toggleGameTimer()" class="${gRunning ? 'bg-rose-500' : 'bg-emerald-500'} text-slate-950 font-black text-xs px-3 py-1.5 rounded-lg">
                       ${gRunning ? t('btnPause') : t('btnStart')}
                     </button>
-                    <button onclick="resetGameTimer(1)" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">1분</button>
-                    <button onclick="resetGameTimer(3)" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">3분</button>
-                    <button onclick="resetGameTimer(5)" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">5분</button>
+                    <button onclick="resetGameTimer(1)" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">1${t('btnMin')}</button>
+                    <button onclick="resetGameTimer(3)" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">3${t('btnMin')}</button>
+                    <button onclick="resetGameTimer(5)" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">5${t('btnMin')}</button>
                   </div>
                 </div>
               </div>
@@ -1529,7 +1567,7 @@
                 <span class="text-xs sm:text-sm font-extrabold text-pink-700 bg-pink-100 border border-pink-200 px-3 py-1 rounded-full">${t("s9Badge")}</span>
                 <h2 class="font-cute text-3xl sm:text-4xl text-slate-900 mt-1.5">${m.shortName} ${t("s9HeadingSuffix")}</h2>
               </div>
-              <span class="bg-pink-600 text-white text-xs font-black px-3 py-1.5 rounded-full">⏱️ 73~77분 (4분)</span>
+              <span class="bg-pink-600 text-white text-xs font-black px-3 py-1.5 rounded-full">⏱️ ${t('stages')[9].time}</span>
             </div>
 
             <!-- 3 Creative Upgrade Ideas -->
@@ -1579,7 +1617,7 @@
               <span class="bg-amber-400 text-slate-900 text-xs sm:text-sm font-black px-3.5 py-1.5 rounded-full">
                 ${t("s10Badge")}
               </span>
-              <span class="bg-white/15 text-slate-200 text-xs font-bold px-3 py-1.5 rounded-full">⏱️ 77~80분 (3분)</span>
+              <span class="bg-white/15 text-slate-200 text-xs font-bold px-3 py-1.5 rounded-full">⏱️ ${t('stages')[10].time}</span>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
@@ -1658,21 +1696,21 @@
       const useReal = photoMode === 'real' && hasReal;
 
       document.getElementById('photoModalTitle').textContent = `${m.emoji} ${m.id}. ${m.name}`;
-      document.getElementById('photoModalBadge').textContent = useReal ? '📷 완성 실사 사진' : '🧩 3D 완성 모형';
+      document.getElementById('photoModalBadge').textContent = useReal ? t('photoRealBadge') : t('photo3dBadge');
       document.getElementById('photoModalImg').src = useReal ? m.realPhoto : m.completedPhoto;
-      document.getElementById('photoModalMeta').innerHTML = `난이도 <strong class="text-slate-900">${m.difficultyLabel}</strong> · 총 <strong class="text-slate-900">${m.assemblyStepsCount}단계</strong> · ${m.steamTags.join(' / ')}`;
+      document.getElementById('photoModalMeta').innerHTML = `<strong class="text-slate-900">${m.difficultyLabel}</strong> · <strong class="text-slate-900">${m.assemblyStepsCount} ${t("s5StepUnit")}</strong> · ${m.steamTags.join(' / ')}`;
       document.getElementById('photoModalPdfLink').href = m.pdfPath;
 
       const switchBar = document.getElementById('photoModalSwitchBar');
       if (hasReal) {
         switchBar.innerHTML = `
-          <button onclick="setPhotoMode('3d')" class="px-3.5 py-1.5 rounded-full text-xs font-black transition ${!useReal ? 'bg-slate-900 text-white' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'}">🧩 3D 완성 모형</button>
-          <button onclick="setPhotoMode('real')" class="px-3.5 py-1.5 rounded-full text-xs font-black transition ${useReal ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'}">📷 완성 실사 사진</button>
+          <button onclick="setPhotoMode('3d')" class="px-3.5 py-1.5 rounded-full text-xs font-black transition ${!useReal ? 'bg-slate-900 text-white' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'}">${t('photoModal3dBtn')}</button>
+          <button onclick="setPhotoMode('real')" class="px-3.5 py-1.5 rounded-full text-xs font-black transition ${useReal ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'}">${t('photoModalRealBtn')}</button>
         `;
       } else {
         switchBar.innerHTML = `
           <span class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
-            🧩 단계별 조립도 공식 완성 모형 (향후 <code class="text-slate-700">images/photos/</code>에 실사 사진 추가 가능)
+            ${t('photoModal3dCaption')}
           </span>
         `;
       }
@@ -1696,9 +1734,9 @@
         <div class="bg-white rounded-2xl border-2 ${idx === currentModelIdx ? 'border-amber-400 ring-2 ring-amber-200' : 'border-slate-200 hover:border-sky-400'} overflow-hidden shadow-sm flex flex-col transition">
           <div class="relative bg-white p-4 h-44 flex items-center justify-center cursor-pointer group border-b border-slate-100" onclick="openPhotoModal(${idx})">
             <img src="${getActivePhotoSrc(m)}" alt="${m.name}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition" />
-            <span class="absolute top-2.5 left-2.5 bg-slate-900 text-amber-300 text-[11px] font-black px-2 py-0.5 rounded-full">${m.id}호</span>
+            <span class="absolute top-2.5 left-2.5 bg-slate-900 text-amber-300 text-[11px] font-black px-2 py-0.5 rounded-full">${m.id}${t("modelNoSuffix")}</span>
             <span class="absolute top-2.5 right-2.5 bg-slate-100 text-slate-700 text-[10px] font-bold px-2 py-0.5 rounded-full border border-slate-200">${m.difficultyLabel}</span>
-            ${m.demoVideos && m.demoVideos.length > 0 ? `<span class="absolute bottom-2 right-2 bg-emerald-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full"><i class="fa-solid fa-video mr-0.5"></i>영상</span>` : ''}
+            ${m.demoVideos && m.demoVideos.length > 0 ? `<span class="absolute bottom-2 right-2 bg-emerald-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full"><i class="fa-solid fa-video mr-0.5"></i>${t("btnDemoVideo")}</span>` : ''}
           </div>
           <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
             <div>
@@ -1708,11 +1746,11 @@
             <div class="flex items-center gap-1.5 pt-1">
               <button onclick="closeGalleryModal(); selectModel(${idx});" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-2 rounded-xl transition">${t("btnOpenLesson")}</button>
               ${m.demoVideos && m.demoVideos.length > 0 ? `
-                <button onclick="openDemoVideoModal(${idx}, 0)" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-xs font-bold px-2.5 py-2 rounded-xl transition" title="작동 영상 보기">
+                <button onclick="openDemoVideoModal(${idx}, 0)" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-xs font-bold px-2.5 py-2 rounded-xl transition" title="${t('btnDemoVideoFull')}">
                   <i class="fa-solid fa-video"></i>
                 </button>
               ` : ''}
-              <button onclick="openPhotoModal(${idx})" class="bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-bold px-2.5 py-2 rounded-xl transition" title="크게 보기">
+              <button onclick="openPhotoModal(${idx})" class="bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-bold px-2.5 py-2 rounded-xl transition" title="${t('btnZoomModel')}">
                 <i class="fa-solid fa-magnifying-glass-plus"></i>
               </button>
             </div>
@@ -1726,7 +1764,7 @@
     }
 
     function openDemoVideoModal(modelIdx, videoIdx = 0) {
-      const m = models[modelIdx];
+      const m = getActiveModels()[modelIdx];
       if (!m.demoVideos || m.demoVideos.length === 0) return;
       const vid = m.demoVideos[videoIdx] || m.demoVideos[0];
       document.getElementById('demoVideoTitle').textContent = `${m.emoji} ${vid.title}`;
@@ -1736,13 +1774,13 @@
 
       const playlist = document.getElementById('demoVideoPlaylist');
       if (m.demoVideos.length > 1) {
-        playlist.innerHTML = `<span class="text-xs font-bold text-slate-400 mr-1">영상 선택:</span>` + m.demoVideos.map((v, i) => `
+        playlist.innerHTML = `<span class="text-xs font-bold text-slate-400 mr-1">${t("demoSelectVideo")}</span>` + m.demoVideos.map((v, i) => `
           <button onclick="openDemoVideoModal(${modelIdx}, ${i})" class="px-3 py-1 rounded-lg text-xs font-bold transition ${
             i === videoIdx ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
           }">${i + 1}. ${v.title.split('·')[1]?.trim() || v.title}</button>
         `).join('');
       } else {
-        playlist.innerHTML = `<span class="text-xs text-slate-400">💡 완성된 ${m.name}이(가) 실제로 움직이는 모습입니다.</span>`;
+        playlist.innerHTML = `<span class="text-xs text-slate-400">${t("demoFallbackNote")}</span>`;
       }
 
       const modal = document.getElementById('demoVideoModal');
@@ -1771,20 +1809,19 @@
     function updateScriptDrawerContent() {
       const m = getModelForLevel(currentModelIdx, currentLevel);
       const lv = m.levelInfo;
-      const st = slideStages[currentSlideIdx];
-      const scripts = [
-        { title: `[${lv.label}] ${m.id}. ${m.name} — 1. 도입 (0~5분)`, script: m.openingScript, tip: `• 단계: ${lv.emoji} ${lv.label} (${lv.grade})\n• 교과 연계: ${m.curriculumLink}\n• 지식 목표: ${m.objectives?.knowledge || m.learningGoal}\n• 준비물: ${m.materials}` },
-        { title: `[${lv.label}] ${m.id}. ${m.name} — 2. 메인 스토리 (5~11분)`, script: m.storyScript, tip: `• 4개의 스토리 카드를 천천히 읽어주며 아이들의 경험을 물어보세요.\n• 생각 질문: "${m.storyTalkQuestion}"` },
-        { title: `[${lv.label}] ${m.id}. ${m.name} — 3. 깜짝 비밀 4가지 (11~15분)`, script: m.secretsScript, tip: '• 4개의 선물 카드를 한 번에 열지 말고, 아이들이 추측한 뒤 하나씩 클릭해 공개하세요!' },
-        { title: `[${lv.label}] ${m.id}. ${m.name} — 4. 유튜브 영상 시청 (15~20분)`, script: m.videoScript, tip: '• ${t("s3WatchCheck")} 포인트를 먼저 읽어주면 영상 집중도가 크게 올라갑니다.\n• 화면 재생이 제한된 영상은 [유튜브 새 창 열기]를 바로 클릭하세요.' },
-        { title: `[${lv.label}] ${m.id}. ${m.name} — 5. 과학 원리 & 실험 (20~25분)`, script: m.principleScript, tip: `• ${lv.label} 탐구 실험: ${m.experimentTitle}\n• 생활 속 과학 예시와 과학 사전 단어를 쉽게 짚어주세요.` },
-        { title: `[${lv.label}] ${m.id}. ${m.name} — 6. 완성 모형 & 부품 체크 (25~30분)`, script: m.modelOverviewScript, tip: `• 총 ${m.assemblyStepsCount}단계 (${m.difficultyLabel})\n• 실수 방지 TOP 3를 미리 짚어주면 조립 중 막히는 학생이 크게 줄어듭니다.` },
-        { title: `[${lv.label}] ${m.id}. ${m.name} — 7. 집중 로봇 조립 (30~55분)`, script: m.assemblyScript, tip: `• ${lv.label} 조립 미션: ${m.assemblyMission}\n• 완성 후 안 움직이는 학생은 화면 아래 [1분 고장 해결사] 4단계를 함께 체크합니다.` },
-        { title: `[${lv.label}] ${m.id}. ${m.name} — 8. 반짝 O/X 퀴즈 5문항 (55~60분)`, script: m.quizScript, tip: '• "하나, 둘, 셋!" 신호 후 몸으로 O/X를 표현하게 한 뒤 [정답 확인] 버튼을 눌러 주세요.' },
-        { title: `[${lv.label}] ${m.id}. ${m.name} — 9. 로봇 체험 게임 (60~73분)`, script: m.gameScript, tip: '• ROUND 1(연습·측정) → ROUND 2(본선) → BONUS 미션 순으로 진행하세요.\n• ${t("scoreboardTitle")}과 라운드 타이머를 적극 활용하세요!' },
-        { title: `[${lv.label}] ${m.id}. ${m.name} — 10. 창의 개조 & 활동지 (73~77분)`, script: m.creativeScript, tip: `• 활동지 안내: ${m.worksheetGuide}\n• 집에 가서 가족에게 자랑할 3가지를 함께 읽어주며 학습 내용을 정착시킵니다.` },
-        { title: `[${lv.label}] ${m.id}. ${m.name} — 11. 마무리 & 도장 (77~80분)`, script: m.wrapScript, tip: '• 배터리 스위치를 반드시 OFF로 끄고 부품통 정리를 지도하세요.\n• [교안·알림장]에서 학부모 알림장을 1-Click 복사해 바로 발송할 수 있습니다!' }
+      const st = getActiveStages()[currentSlideIdx];
+      const stg = t('stages');
+      const tips = t('drawerTips') || [];
+      const rawScripts = [
+        m.openingScript, m.storyScript, m.secretsScript, m.videoScript,
+        m.principleScript, m.modelOverviewScript, m.assemblyScript,
+        m.quizScript, m.gameScript, m.creativeScript, m.wrapScript
       ];
+      const scripts = stg.map((s, idx) => ({
+        title: `[${lv.label}] ${m.id}. ${m.name} — ${s.short}`,
+        script: rawScripts[idx] || '',
+        tip: tips[idx] || ''
+      }));
 
       const info = scripts[currentSlideIdx];
       document.getElementById('drawerSlideTitle').textContent = `${info.title} (${st.time})`;
@@ -1811,12 +1848,12 @@
       const obj = m.objectives || { knowledge: m.learningGoal, skill: '단계별 조립과 작동 테스트 완성', attitude: '협력과 탐구 태도 함양' };
       const rub = m.rubric || { high: '원리 이해 및 스스로 문제 해결', mid: '안내에 따라 조립·실험 완수', low: '흥미를 갖고 활동 참여' };
 
-      document.getElementById('modalPlanTitle').textContent = `${m.emoji} ${m.id}. ${m.name} — [${lv.emoji} ${lv.label}] 80분 통합 지도안`;
+      document.getElementById('modalPlanTitle').textContent = `${m.emoji} ${m.id}. ${m.name} — [${lv.emoji} ${lv.label}] ${t('planModalSuffix')}`;
       document.getElementById('modalPlanBody').innerHTML = `
         <!-- Level Switcher inside Modal -->
         <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-100 rounded-2xl p-3 border border-slate-200">
           <div class="text-xs sm:text-sm font-bold text-slate-700">
-            <i class="fa-solid fa-layer-group text-slate-500 mr-1.5"></i>수준별 지도안 전환: <span class="text-slate-900">${lv.curriculumTrack}</span>
+            <i class="fa-solid fa-layer-group text-slate-500 mr-1.5"></i>${t("planLevelSwitch")} <span class="text-slate-900">${lv.curriculumTrack}</span>
           </div>
           <div class="inline-flex bg-white p-1 rounded-xl border border-slate-200 gap-1">
             ${['beginner', 'intermediate', 'advanced'].map(k => {
@@ -1829,7 +1866,7 @@
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
           <div class="md:col-span-3 bg-white border border-slate-200 rounded-2xl p-3 flex flex-col items-center justify-center">
             <img src="${getActivePhotoSrc(m)}" alt="${m.name}" class="h-28 object-contain" />
-            <span class="text-[11px] font-black text-slate-600 mt-1.5">${m.difficultyLabel} · ${m.assemblyStepsCount}단계</span>
+            <span class="text-[11px] font-black text-slate-600 mt-1.5">${m.difficultyLabel} · ${m.assemblyStepsCount} ${t("s5StepUnit")}</span>
             <span class="text-[10px] font-bold text-slate-400 mt-0.5">${m.steamTags.join(' · ')}</span>
           </div>
           <div class="md:col-span-9 flex flex-col gap-2.5">
@@ -1850,69 +1887,69 @@
           <table class="w-full text-left border-collapse text-sm">
             <thead>
               <tr class="bg-slate-900 text-white">
-                <th class="p-3 w-28">시간 (80분)</th>
-                <th class="p-3 w-28">5E · 단계</th>
-                <th class="p-3">세부 교육 내용 및 활동 (${lv.emoji} ${lv.label})</th>
-                <th class="p-3 w-24 text-center">슬라이드</th>
+                <th class="p-3 w-28">${t('planTableHeaders')[0]}</th>
+                <th class="p-3 w-28">${t('planTableHeaders')[1]}</th>
+                <th class="p-3">${t('planTableHeaders')[2]} (${lv.emoji} ${lv.label})</th>
+                <th class="p-3 w-24 text-center">${t('planTableHeaders')[3]}</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-200">
               <tr class="bg-white">
-                <td class="p-3 font-bold text-sky-700">0~5분 (5분)</td>
-                <td class="p-3 font-bold">Engage<br/><span class="text-xs text-slate-500">도입·흥미</span></td>
-                <td class="p-3">완성 모형 만남 + 호기심 질문("${m.openingQuestion}") + 몸풀기 미션</td>
-                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(0);" class="text-xs bg-slate-100 hover:bg-slate-200 font-bold px-2.5 py-1 rounded-lg">1번 이동</button></td>
+                <td class="p-3 font-bold text-sky-700">${t('stages')[0].time}</td>
+                <td class="p-3 font-bold">Engage<br/><span class="text-xs text-slate-500">${t('stages')[0].phase}</span></td>
+                <td class="p-3">${t('planRow1')} ("${m.openingQuestion}")</td>
+                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(0);" class="text-xs bg-slate-100 hover:bg-slate-200 font-bold px-2.5 py-1 rounded-lg">#1</button></td>
               </tr>
               <tr class="bg-slate-50">
-                <td class="p-3 font-bold text-sky-700">5~15분 (10분)</td>
-                <td class="p-3 font-bold">Explore<br/><span class="text-xs text-slate-500">스토리·비밀</span></td>
-                <td class="p-3"><strong>${m.storyTitle}</strong> (4단계 탐구) + 깜짝 비밀/심화 팩트 4가지</td>
-                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(1);" class="text-xs bg-slate-100 hover:bg-slate-200 font-bold px-2.5 py-1 rounded-lg">2~3번</button></td>
+                <td class="p-3 font-bold text-sky-700">5~15${t('minUnit')}</td>
+                <td class="p-3 font-bold">Explore<br/><span class="text-xs text-slate-500">${t('stages')[1].phase}</span></td>
+                <td class="p-3"><strong>${m.storyTitle}</strong> · ${t('planRow2')}</td>
+                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(1);" class="text-xs bg-slate-100 hover:bg-slate-200 font-bold px-2.5 py-1 rounded-lg">#2~3</button></td>
               </tr>
               <tr class="bg-white">
-                <td class="p-3 font-bold text-red-600">15~20분 (5분)</td>
-                <td class="p-3 font-bold">Explain<br/><span class="text-xs text-slate-500">유튜브 영상</span></td>
+                <td class="p-3 font-bold text-red-600">${t('stages')[3].time}</td>
+                <td class="p-3 font-bold">Explain<br/><span class="text-xs text-slate-500">${t('stages')[3].phase}</span></td>
                 <td class="p-3">
                   <div>① ${m.videos[0].title} (${m.videos[0].duration})</div>
-                  <div class="text-xs text-slate-500 mt-0.5">② ${m.videos[1].title} (${m.videos[1].duration}) + 시청 후 3문항 토크</div>
+                  <div class="text-xs text-slate-500 mt-0.5">② ${m.videos[1].title} (${m.videos[1].duration}) · ${t('planRow3')}</div>
                 </td>
-                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(3);" class="text-xs bg-red-50 text-red-700 hover:bg-red-100 font-bold px-2.5 py-1 rounded-lg">4번 이동</button></td>
+                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(3);" class="text-xs bg-red-50 text-red-700 hover:bg-red-100 font-bold px-2.5 py-1 rounded-lg">#4</button></td>
               </tr>
               <tr class="bg-slate-50">
-                <td class="p-3 font-bold text-indigo-700">20~25분 (5분)</td>
-                <td class="p-3 font-bold">Explain<br/><span class="text-xs text-slate-500">과학 원리</span></td>
+                <td class="p-3 font-bold text-indigo-700">${t('stages')[4].time}</td>
+                <td class="p-3 font-bold">Explain<br/><span class="text-xs text-slate-500">${t('stages')[4].phase}</span></td>
                 <td class="p-3"><strong>${m.principleTitle}</strong> + ${m.experimentTitle}</td>
-                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(4);" class="text-xs bg-slate-100 hover:bg-slate-200 font-bold px-2.5 py-1 rounded-lg">5번 이동</button></td>
+                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(4);" class="text-xs bg-slate-100 hover:bg-slate-200 font-bold px-2.5 py-1 rounded-lg">#5</button></td>
               </tr>
               <tr class="bg-teal-50/70">
-                <td class="p-3 font-bold text-teal-800">25~30분 (5분)</td>
-                <td class="p-3 font-bold text-teal-900">Elaborate<br/><span class="text-xs text-teal-700">모형·부품</span></td>
-                <td class="p-3">완성 모형(실사/3D) 관찰 (${m.assemblyStepsCount}단계) + 핵심 부품 4종 + 실수 방지 TOP 3</td>
-                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(5);" class="text-xs bg-teal-600 text-white hover:bg-teal-500 font-bold px-2.5 py-1 rounded-lg">6번 이동</button></td>
+                <td class="p-3 font-bold text-teal-800">${t('stages')[5].time}</td>
+                <td class="p-3 font-bold text-teal-900">Elaborate<br/><span class="text-xs text-teal-700">${t('stages')[5].phase}</span></td>
+                <td class="p-3">${t('planRow5')} (${m.assemblyStepsCount} ${t('s5StepUnit')})</td>
+                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(5);" class="text-xs bg-teal-600 text-white hover:bg-teal-500 font-bold px-2.5 py-1 rounded-lg">#6</button></td>
               </tr>
               <tr class="bg-amber-50">
-                <td class="p-3 font-black text-amber-800">30~55분 (25분)</td>
-                <td class="p-3 font-black text-amber-900">Elaborate<br/><span class="text-xs text-amber-700">로봇 조립</span></td>
-                <td class="p-3 font-medium"><strong>${lv.label} 미션:</strong> ${m.assemblyMission}<br/><span class="text-xs text-slate-600">타이머 집중 조립 + 1분 고장 해결사 자가 점검</span></td>
-                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(6);" class="text-xs bg-amber-400 text-slate-900 hover:bg-amber-300 font-black px-2.5 py-1 rounded-lg">7번 이동</button></td>
+                <td class="p-3 font-black text-amber-800">${t('stages')[6].time}</td>
+                <td class="p-3 font-black text-amber-900">Elaborate<br/><span class="text-xs text-amber-700">${t('stages')[6].phase}</span></td>
+                <td class="p-3 font-medium"><strong>${lv.label} ${t('missionWord')}:</strong> ${m.assemblyMission}<br/><span class="text-xs text-slate-600">${t('planRow6Sub')}</span></td>
+                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(6);" class="text-xs bg-amber-400 text-slate-900 hover:bg-amber-300 font-black px-2.5 py-1 rounded-lg">#7</button></td>
               </tr>
               <tr class="bg-white">
-                <td class="p-3 font-bold text-emerald-700">55~60분 (5분)</td>
-                <td class="p-3 font-bold">Evaluate<br/><span class="text-xs text-slate-500">O/X 퀴즈</span></td>
-                <td class="p-3">${lv.label} 맞춤형 반짝 O/X 퀴즈 <strong>5문항</strong> (오개념 즉시 교정)</td>
-                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(7);" class="text-xs bg-slate-100 hover:bg-slate-200 font-bold px-2.5 py-1 rounded-lg">8번 이동</button></td>
+                <td class="p-3 font-bold text-emerald-700">${t('stages')[7].time}</td>
+                <td class="p-3 font-bold">Evaluate<br/><span class="text-xs text-slate-500">${t('stages')[7].phase}</span></td>
+                <td class="p-3">${lv.label} · ${t('planRow7')}</td>
+                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(7);" class="text-xs bg-slate-100 hover:bg-slate-200 font-bold px-2.5 py-1 rounded-lg">#8</button></td>
               </tr>
               <tr class="bg-purple-50">
-                <td class="p-3 font-black text-purple-800">60~73분 (13분)</td>
-                <td class="p-3 font-black text-purple-900">Elaborate<br/><span class="text-xs text-purple-700">로봇 경기</span></td>
+                <td class="p-3 font-black text-purple-800">${t('stages')[8].time}</td>
+                <td class="p-3 font-black text-purple-900">Elaborate<br/><span class="text-xs text-purple-700">${t('stages')[8].phase}</span></td>
                 <td class="p-3"><strong>${m.gameTitle}</strong><br/><span class="text-xs text-slate-600">${m.gameRounds.map(r => r.name).join(' → ')}</span></td>
-                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(8);" class="text-xs bg-purple-600 text-white hover:bg-purple-500 font-bold px-2.5 py-1 rounded-lg">9번 이동</button></td>
+                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(8);" class="text-xs bg-purple-600 text-white hover:bg-purple-500 font-bold px-2.5 py-1 rounded-lg">#9</button></td>
               </tr>
               <tr class="bg-pink-50/70">
-                <td class="p-3 font-bold text-pink-700">73~80분 (7분)</td>
-                <td class="p-3 font-bold">Evaluate<br/><span class="text-xs text-slate-500">창의·마무리</span></td>
-                <td class="p-3">창의 개조 3가지 + 활동지 마무리 + 스위치 OFF 정리 정돈 + 칭찬 도장 & 학부모 알림장</td>
-                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(9);" class="text-xs bg-pink-600 text-white hover:bg-pink-500 font-bold px-2.5 py-1 rounded-lg">10~11번</button></td>
+                <td class="p-3 font-bold text-pink-700">73~80${t('minUnit')}</td>
+                <td class="p-3 font-bold">Evaluate<br/><span class="text-xs text-slate-500">${t('stages')[9].phase}</span></td>
+                <td class="p-3">${t('planRow9')}</td>
+                <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(9);" class="text-xs bg-pink-600 text-white hover:bg-pink-500 font-bold px-2.5 py-1 rounded-lg">#10~11</button></td>
               </tr>
             </tbody>
           </table>
@@ -1938,7 +1975,7 @@
       const notice = buildParentNoticeText(m);
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(notice).then(() => {
-          showToast(`📋 [${m.levelInfo.label}] ${m.name} 학부모 알림장이 복사되었습니다!`);
+          showToast(t('toastNoticeCopied'));
         }).catch(() => fallbackCopyText(notice));
       } else {
         fallbackCopyText(notice);
@@ -1952,7 +1989,7 @@
       ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
-      showToast('📋 학부모 알림장이 클립보드에 복사되었습니다!');
+      showToast(t('toastNoticeCopied'));
     }
 
     function printLessonPlan() {
@@ -1960,7 +1997,7 @@
       const bodyHtml = document.getElementById('modalPlanBody').innerHTML;
       const win = window.open('', '_blank', 'width=900,height=1000');
       if (!win) {
-        showToast('팝업 차단을 해제한 뒤 다시 시도해 주세요.');
+        showToast(t('toastPopupBlocked'));
         return;
       }
       win.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${m.id}.${m.name} (${m.levelInfo.label}) 80분 지도안</title>
@@ -1968,7 +2005,7 @@
         <style>@media print { button { display: none !important; } body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }</style>
       </head><body class="p-6 bg-white text-slate-900">
         <div class="border-b-2 border-slate-900 pb-3 mb-4 flex items-center justify-between">
-          <div><p class="text-xs font-bold text-slate-500">코어로봇테크닉 8 in 1 방과후·늘봄학교 공식 교사용 지도안</p><h1 class="text-2xl font-black mt-0.5">${m.emoji} ${m.id}. ${m.name} — [${m.levelInfo.label} · ${m.levelInfo.grade}]</h1></div>
+          <div><p class="text-xs font-bold text-slate-500">${t("planPrintHeader")}</p><h1 class="text-2xl font-black mt-0.5">${m.emoji} ${m.id}. ${m.name} — [${m.levelInfo.label} · ${m.levelInfo.grade}]</h1></div>
           <span class="text-xs font-bold bg-slate-900 text-white px-3 py-1 rounded-full">80분 STEAM 5E</span>
         </div>
         <div class="space-y-4">${bodyHtml}</div>
@@ -2040,7 +2077,7 @@
       const hasWide = (typeof manualSlides !== 'undefined' && manualSlides[m.id] && manualSlides[m.id].length > 0);
       const isWide = (avMode === 'wide') && hasWide;
 
-      document.getElementById('avTitle').textContent = `${m.emoji} ${m.id}. ${m.name} (${m.assemblyStepsCount}단계)`;
+      document.getElementById('avTitle').textContent = `${m.emoji} ${m.id}. ${m.name} (${m.assemblyStepsCount} ${t('s5StepUnit')})`;
       document.getElementById('avPdfLink').href = m.pdfPath;
 
       const wideBtn = document.getElementById('avModeWideBtn');
@@ -2057,27 +2094,27 @@
         if (avPageIdx >= total) avPageIdx = 0;
         const cur = list[avPageIdx];
 
-        document.getElementById('avPageBadge').textContent = `${cur.label}  (${avPageIdx + 1} / ${total})`;
+        document.getElementById('avPageBadge').textContent = `${translateManualLabel(cur.label)}  (${avPageIdx + 1} / ${total})`;
         document.getElementById('avPrevBtn').disabled = avPageIdx <= 0;
         document.getElementById('avNextBtn').disabled = avPageIdx >= total - 1;
 
         stage.innerHTML = `
           <div class="h-full w-full flex items-center justify-center p-1">
-            <img src="${cur.src}" alt="${cur.label}" class="max-h-full max-w-full object-contain rounded-2xl shadow-2xl bg-white" />
+            <img src="${cur.src}" alt="${translateManualLabel(cur.label)}" class="max-h-full max-w-full object-contain rounded-2xl shadow-2xl bg-white" />
           </div>
         `;
 
         thumbs.innerHTML = list.map((item, idx) => `
           <button onclick="avJump(${idx})" class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold transition ${
             idx === avPageIdx ? 'bg-amber-400 text-slate-950 shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-          }">${item.label}</button>
+          }">${translateManualLabel(item.label)}</button>
         `).join('');
       } else {
         const total = m.manualPages || 8;
         const p1 = avPageIdx + 1;
         const p2 = (avPageIdx + 1 < total) ? avPageIdx + 2 : null;
 
-        document.getElementById('avPageBadge').textContent = p2 ? `${p1}~${p2}쪽 / 총 ${total}쪽` : `${p1}쪽 / 총 ${total}쪽`;
+        document.getElementById('avPageBadge').textContent = p2 ? `${p1}~${p2}${t('pageUnit')} / ${t('totalPagesPrefix')} ${total}${t('pageUnit')}` : `${p1}${t('pageUnit')} / ${t('totalPagesPrefix')} ${total}${t('pageUnit')}`;
         document.getElementById('avPrevBtn').disabled = avPageIdx <= 0;
         document.getElementById('avNextBtn').disabled = (avPageIdx + 2 >= total);
 
@@ -2101,7 +2138,7 @@
 
         thumbs.innerHTML = Array.from({ length: total }, (_, idx) => {
           const active = (idx === avPageIdx || idx === avPageIdx + 1);
-          const label = idx === 0 ? '1쪽 (부품표)' : `${idx + 1}쪽`;
+          const label = idx === 0 ? t('partsListPage') : `${idx + 1}${t('pageUnit')}`;
           return `
             <button onclick="avJump(${idx})" class="shrink-0 px-3 py-1 rounded-lg text-xs font-bold transition ${
               active ? 'bg-amber-400 text-slate-950 shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
@@ -2131,10 +2168,10 @@
           <!-- 1. 차시별 수업 PPTX -->
           <div class="bg-white rounded-2xl p-4 border-2 border-orange-200 shadow-sm flex flex-col justify-between gap-3">
             <div>
-              <span class="bg-orange-100 text-orange-700 text-[11px] font-black px-2.5 py-0.5 rounded-full">12슬라이드 · 강사대본 포함</span>
+              <span class="bg-orange-100 text-orange-700 text-[11px] font-black px-2.5 py-0.5 rounded-full">${t("pptxCard1Badge")}</span>
               <h3 class="font-cute text-xl text-slate-900 mt-2">${t("pptxCard1Title")}</h3>
               <p class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">
-                <strong>${m.id}. ${m.name} (${lv.label})</strong>의 도입·스토리·비밀·유튜브·과학원리·부품·조립·퀴즈·경기·마무리 전체 슬라이드
+                <strong>${m.id}. ${m.name} (${lv.label})</strong> — ${t("pptxCard1Desc")}
               </p>
             </div>
             <button onclick="PptxExporter.exportLessonPptx(currentModelIdx, currentLevel)" class="w-full bg-orange-600 hover:bg-orange-500 text-white text-xs sm:text-sm font-black py-2.5 rounded-xl transition flex items-center justify-center gap-1.5 shadow">
@@ -2145,10 +2182,10 @@
           <!-- 2. 전체 8종 지도안 PPTX -->
           <div class="bg-white rounded-2xl p-4 border-2 border-emerald-200 shadow-sm flex flex-col justify-between gap-3">
             <div>
-              <span class="bg-emerald-100 text-emerald-700 text-[11px] font-black px-2.5 py-0.5 rounded-full">19슬라이드 · 8종 전차시</span>
+              <span class="bg-emerald-100 text-emerald-700 text-[11px] font-black px-2.5 py-0.5 rounded-full">${t("pptxCard2Badge")}</span>
               <h3 class="font-cute text-xl text-slate-900 mt-2">${t("pptxCard2Title")}</h3>
               <p class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">
-                <strong>[${lv.label}]</strong> 01~08호 전체 3영역 목표, 실험, 핵심 부품·실수 방지, O/X 정답, 경기, 평가 루브릭 통합 지도안
+                <strong>[${lv.label}]</strong> ${t("pptxCard2Desc")}
               </p>
             </div>
             <button onclick="PptxExporter.exportFullGuidePptx(currentLevel)" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-black py-2.5 rounded-xl transition flex items-center justify-center gap-1.5 shadow">
@@ -2159,10 +2196,10 @@
           <!-- 3. 연간 운영계획서 PPTX -->
           <div class="bg-white rounded-2xl p-4 border-2 border-sky-200 shadow-sm flex flex-col justify-between gap-3">
             <div>
-              <span class="bg-sky-100 text-sky-700 text-[11px] font-black px-2.5 py-0.5 rounded-full">7슬라이드 · 학교 제출용</span>
+              <span class="bg-sky-100 text-sky-700 text-[11px] font-black px-2.5 py-0.5 rounded-full">${t("pptxCard3Badge")}</span>
               <h3 class="font-cute text-xl text-slate-900 mt-2">${t("pptxCard3Title")}</h3>
               <p class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">
-                방과후·늘봄학교 제안서용 <strong>[${lv.label}]</strong> 프로그램 개요, 8종 실사 갤러리, 차시별 계획표, 안전·평가 계획
+                <strong>[${lv.label}]</strong> ${t("pptxCard3Desc")}
               </p>
             </div>
             <button onclick="PptxExporter.exportPlanPptx(currentLevel)" class="w-full bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-black py-2.5 rounded-xl transition flex items-center justify-center gap-1.5 shadow">
@@ -2269,7 +2306,7 @@
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast('📄 80분 확장 수업 교안(.txt) 파일이 저장되었습니다!');
+      showToast(t('toastTxtSaved'));
     }
 
     /* =========================================================================
@@ -2291,7 +2328,7 @@
       scores = { A: 0, B: 0 };
       renderModelTabs();
       renderSlide();
-      showToast(`${models[idx].emoji} ${models[idx].id}. ${models[idx].name} 수업을 열었습니다!`);
+      showToast(`${models[idx].emoji} ${models[idx].id}. ${models[idx].name} ${t('toastModelOpened')}`);
     }
 
     function goToSlide(idx) {
@@ -2398,7 +2435,7 @@
           if (assemblySeconds <= 0) {
             stopAssemblyTimer();
             SoundFX.timerDone();
-            showToast('⏰ 조립 시간이 완료되었습니다! 이제 O/X 퀴즈로 이동해요!');
+            showToast(t('toastAssemblyDone'));
             renderSlide();
           }
         }, 1000);
@@ -2411,7 +2448,7 @@
       assemblySeconds = minutes * 60;
       assemblyTotal = minutes * 60;
       renderSlide();
-      showToast(`⏱️ ${t("assemblyTimer")}를 ${minutes}분으로 설정했습니다.`);
+      showToast(`⏱️ ${t('toastTimerSet')} ${minutes}${t('minUnit')}`);
     }
 
     // Game Timer & Team Scoreboard
@@ -2447,7 +2484,7 @@
           if (gameSeconds <= 0) {
             stopGameTimer();
             SoundFX.timerDone();
-            showToast('🏆 라운드 종료! 점수를 확인해 볼까요?');
+            showToast(t('toastGameDone'));
             renderSlide();
           }
         }, 1000);
@@ -2472,7 +2509,7 @@
     function resetScores() {
       scores = { A: 0, B: 0 };
       renderSlide();
-      showToast('팀 점수를 0점으로 초기화했습니다.');
+      showToast(t('toastScoreReset'));
     }
 
     // YouTube Inline Modal Player
