@@ -1464,20 +1464,106 @@ const levelExtensions = {
   }
 };
 
-/* 현재 모델과 선택된 단계(beginner | intermediate | advanced)를 병합해 반환하는 헬퍼 */
+/* 현재 모델과 선택된 단계(beginner | intermediate | advanced) + 선택 언어를 병합해 반환하는 헬퍼 */
 function getModelForLevel(modelIdx, levelKey) {
-  const base = models[modelIdx];
-  const extAll = levelExtensions[base.id] || {};
+  const lang = (typeof currentLang !== 'undefined' && currentLang) ? currentLang : 'ko';
+  const langBundle = (lang !== 'ko' && window.I18N_DATA && window.I18N_DATA[lang]) ? window.I18N_DATA[lang] : null;
+  const activeModels = langBundle ? langBundle.models : models;
+  const activeLevels = langBundle ? langBundle.levels : levelExtensions;
+
+  const base = activeModels[modelIdx] || models[modelIdx];
+  const extAll = activeLevels[base.id] || {};
   const ext = extAll[levelKey] || extAll.beginner || {};
+  const baseLvMeta = levelMeta[levelKey] || levelMeta.beginner;
+  const uiLv = (typeof I18N_UI !== 'undefined' && I18N_UI[lang] && I18N_UI[lang].levels && I18N_UI[lang].levels[levelKey])
+    ? I18N_UI[lang].levels[levelKey] : null;
+
+  const mergedLvInfo = Object.assign({}, baseLvMeta, uiLv ? {
+    label: uiLv.label,
+    grade: uiLv.grade,
+    focus: uiLv.focus,
+    curriculumTrack: uiLv.track
+  } : {});
+
   return Object.assign({}, base, ext, {
     levelKey: levelKey,
-    levelInfo: levelMeta[levelKey] || levelMeta.beginner
+    levelInfo: mergedLvInfo
   });
 }
 
-/* 1-Click 학부모 알림장 텍스트 자동 생성 (모형 × 수준별 맞춤) */
+/* 1-Click 학부모 알림장 텍스트 자동 생성 (모형 × 수준 × 언어별 맞춤) */
 function buildParentNoticeText(m) {
+  const lang = (typeof currentLang !== 'undefined' && currentLang) ? currentLang : 'ko';
   const lv = m.levelInfo;
+  if (lang === 'en') {
+    return [
+      `[Core Robot Technic 8 in 1 Lesson Notice · ${lv.emoji} ${lv.label}]`,
+      ``,
+      `Hello Parents! 😊`,
+      `Today our students completed an 80-minute STEAM robotics lesson with 「${m.id}. ${m.name}」.`,
+      ``,
+      `📌 Level: ${lv.label} (${lv.grade})`,
+      `📚 Curriculum: ${m.curriculumLink || m.themeBadge}`,
+      `🎯 Learning Objectives:`,
+      `  • Knowledge: ${m.objectives?.knowledge || m.learningGoal}`,
+      `  • Skill: ${m.objectives?.skill || ''}`,
+      `  • Attitude: ${m.objectives?.attitude || ''}`,
+      ``,
+      `🔑 Key Concepts: ${m.recapKeywords.join(' · ')}`,
+      `🧪 Classroom Experiment: ${m.experimentTitle}`,
+      ``,
+      `🏠 Family Talk Prompt:`,
+      `  "${m.homeSharePoints?.[0] || m.openingQuestion}"`,
+      ``,
+      `Please praise your child's completed robot and ask them about today's science principles! 🤖✨`
+    ].join('\n');
+  }
+  if (lang === 'mn') {
+    return [
+      `[Core Robot Technic 8 in 1 Хичээлийн мэдэгдэл · ${lv.emoji} ${lv.label}]`,
+      ``,
+      `Сайн байна уу, эцэг эхчүүд ээ! 😊`,
+      `Өнөөдөр манай сурагчид 「${m.id}. ${m.name}」 роботоор 80 минутын STEAM хичээлээ амжилттай дүүргэлээ.`,
+      ``,
+      `📌 Түвшин: ${lv.label} (${lv.grade})`,
+      `📚 Хөтөлбөр: ${m.curriculumLink || m.themeBadge}`,
+      `🎯 Сургалтын зорилго:`,
+      `  • Мэдлэг: ${m.objectives?.knowledge || m.learningGoal}`,
+      `  • Чадвар: ${m.objectives?.skill || ''}`,
+      `  • Хандлага: ${m.objectives?.attitude || ''}`,
+      ``,
+      `🔑 Гол түлхүүр үгс: ${m.recapKeywords.join(' · ')}`,
+      `🧪 Ангийн туршилт: ${m.experimentTitle}`,
+      ``,
+      `🏠 Гэртээ ярилцах сэдэв:`,
+      `  "${m.homeSharePoints?.[0] || m.openingQuestion}"`,
+      ``,
+      `Хүүхдийнхээ бүтээсэн роботыг магтаж, өнөөдөр сурсан шинжлэх ухааны зарчмыг нь асуугаарай! 🤖✨`
+    ].join('\n');
+  }
+  if (lang === 'vi') {
+    return [
+      `[Thông Báo Lớp Học Core Robot Technic 8 in 1 · ${lv.emoji} ${lv.label}]`,
+      ``,
+      `Xin chào Quý Phụ huynh! 😊`,
+      `Hôm nay các em đã hoàn thành xuất sắc buổi học STEAM 80 phút với mô hình 「${m.id}. ${m.name}」.`,
+      ``,
+      `📌 Cấp độ: ${lv.label} (${lv.grade})`,
+      `📚 Chương trình: ${m.curriculumLink || m.themeBadge}`,
+      `🎯 Mục tiêu học tập:`,
+      `  • Kiến thức: ${m.objectives?.knowledge || m.learningGoal}`,
+      `  • Kỹ năng: ${m.objectives?.skill || ''}`,
+      `  • Thái độ: ${m.objectives?.attitude || ''}`,
+      ``,
+      `🔑 Từ khóa chính: ${m.recapKeywords.join(' · ')}`,
+      `🧪 Thí nghiệm lớp học: ${m.experimentTitle}`,
+      ``,
+      `🏠 Gợi ý trò chuyện tại nhà:`,
+      `  "${m.homeSharePoints?.[0] || m.openingQuestion}"`,
+      ``,
+      `Quý phụ huynh hãy khen ngợi mô hình của bé và cùng bé chia sẻ nguyên lý khoa học hôm nay nhé! 🤖✨`
+    ].join('\n');
+  }
   return [
     `[코어로봇테크닉 8 in 1 수업 안내 · ${lv.emoji} ${lv.label} 과정]`,
     ``,
